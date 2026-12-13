@@ -4,19 +4,19 @@ export const LEVELS = ['bajo', 'medio', 'alto', 'ultra'];
 export const PRESETS = {
   bajo: {
     pixelRatio: 0.8, shadowSize: 1024, shadowRadius: 2, ao: false, aoMode: 'Performance',
-    bloom: true, reflection: 0.22, vegetation: 0.22, smaa: 'LOW', maxFps: 60,
+    bloom: true, reflection: 0.22, vegetation: 0.22, smaa: 'LOW', volSteps: 0,
   },
   medio: {
     pixelRatio: 1, shadowSize: 2048, shadowRadius: 3, ao: true, aoMode: 'Low',
-    bloom: true, reflection: 0.33, vegetation: 0.45, smaa: 'MEDIUM',
+    bloom: true, reflection: 0.33, vegetation: 0.45, smaa: 'MEDIUM', volSteps: 16,
   },
   alto: {
     pixelRatio: 1.5, shadowSize: 2048, shadowRadius: 4, ao: true, aoMode: 'Medium',
-    bloom: true, reflection: 0.5, vegetation: 0.75, smaa: 'HIGH',
+    bloom: true, reflection: 0.5, vegetation: 0.75, smaa: 'HIGH', volSteps: 28,
   },
   ultra: {
     pixelRatio: 2, shadowSize: 4096, shadowRadius: 5, ao: true, aoMode: 'High',
-    bloom: true, reflection: 0.6, vegetation: 1, smaa: 'ULTRA',
+    bloom: true, reflection: 0.6, vegetation: 1, smaa: 'ULTRA', volSteps: 40,
   },
 };
 

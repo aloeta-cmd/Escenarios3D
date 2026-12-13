@@ -40,7 +40,7 @@ function grassClumpGeometry(rand, blades = 6) {
   return m;
 }
 
-export function createGrass({ height, slopeAt, region, maxCount, sunDir, sunColor, accept }) {
+export function createGrass({ height, slopeAt, region, maxCount, sunDir, sunColor, accept, colors }) {
   const rand = mulberry32(42);
   const geo = grassClumpGeometry(rand, 6);
   const uniforms = {
@@ -91,7 +91,7 @@ export function createGrass({ height, slopeAt, region, maxCount, sunDir, sunColo
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
   const up = new THREE.Vector3(0, 1, 0);
   const c = new THREE.Color();
-  const dry = new THREE.Color(0.55, 0.5, 0.28), green = new THREE.Color(0.25, 0.38, 0.13), lush = new THREE.Color(0.16, 0.3, 0.1);
+  const dry = colors?.dry ?? new THREE.Color(0.55, 0.5, 0.28), green = colors?.green ?? new THREE.Color(0.25, 0.38, 0.13), lush = colors?.lush ?? new THREE.Color(0.16, 0.3, 0.1);
   let count = 0, tries = 0;
   const [minX, minZ, maxX, maxZ] = region;
   while (count < maxCount && tries < maxCount * 8) {

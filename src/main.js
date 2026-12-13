@@ -58,6 +58,9 @@ function ensureEngine() {
     setFade(v) { $('#fade').style.opacity = v.toFixed(3); },
   });
   engine.controls = rig;
+  const forced = new URLSearchParams(location.search).get('calidad');
+  if (forced) engine.setLevel(forced);
+  window.__engine = engine; // depuración
   engine.on((type, data) => {
     if (type === 'fps') $('#fps').textContent = `${Math.round(data)} FPS · ${labelQ(engine.level)}`;
     if (type === 'quality') syncQualitySelect();

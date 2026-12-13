@@ -53,7 +53,7 @@ const VERT_VARYINGS = /* glsl */`
   varying vec3 vLPos;
 `;
 
-function addWorldVaryings(shader, { instanced = false } = {}) {
+export function addWorldVaryings(shader, { instanced = false } = {}) {
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', `#include <common>\n${VERT_VARYINGS}`)
     .replace('#include <fog_vertex>', `#include <fog_vertex>

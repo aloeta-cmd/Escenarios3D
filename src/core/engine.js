@@ -6,6 +6,7 @@ import {
 import { N8AOPostPass } from 'n8ao';
 import { PRESETS, detectLevel, FpsMeter, LEVELS } from './quality.js';
 import { AtmosphereEffect } from './atmosphere.js';
+import { VolumetricLightEffect } from './volumetric.js';
 
 /** Exposición lineal antes del tone mapping. */
 class ExposureEffect extends Effect {
@@ -30,6 +31,7 @@ export class Engine {
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false; // se actualiza una vez por cuadro (evita repetir en reflejos)
     renderer.toneMapping = THREE.NoToneMapping;
+    renderer.info.autoReset = false;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer = renderer;
 
@@ -65,6 +67,11 @@ export class Engine {
     });
     this.aoPass.setQualityMode('Medium');
     composer.addPass(this.aoPass);
+
+    this.volumetric = new VolumetricLightEffect();
+    this.volPass = new EffectPass(this.camera, this.volumetric);
+    this.volPass.enabled = false;
+    composer.addPass(this.volPass);
 
     this.dof = new DepthOfFieldEffect(this.camera, { focusDistance: 0.02, focalLength: 0.04, bokehScale: 2.5, height: 540 });
     this.dofPass = new EffectPass(this.camera, this.dof);
@@ -106,6 +113,7 @@ export class Engine {
     this.bloom.blendMode.opacity.value = q.bloom ? 1 : 0;
     this.smaa.applyPreset(SMAAPreset[q.smaa]);
     this.dofPass.enabled = this.dofEnabled;
+    if (q.volSteps > 0) this.volumetric.setSteps(q.volSteps);
     this.scenario?.applyQuality?.(q, this.level);
     this.resize();
   }
@@ -134,6 +142,8 @@ export class Engine {
     this.exposure.exposure = scenario.exposure ?? 1;
     this.bloom.intensity = scenario.bloom ?? 0.6;
     this.atmosphere.configure(scenario.atmosphere ?? { enabled: false });
+    if (scenario.volumetric) this.volumetric.configure(scenario.volumetric);
+    this.volPass.enabled = false; // se activa cuando exista el mapa de sombras
     this.applyQuality();
     // compilar shaders antes del primer cuadro visible
     await this.renderer.compileAsync(scenario.scene, this.camera);
@@ -191,11 +201,18 @@ export class Engine {
     const dt = Math.min(this.clock.getDelta(), 0.1);
     this.elapsed += dt;
     if (!this.scenario) return;
+    this.renderer.info.reset();
     this.controls?.update(dt);
     this.scenario.update?.(dt, this.elapsed, this.camera);
     this._updateShadows();
     this.camera.updateMatrixWorld();
     this.atmosphere.updateCamera(this.camera);
+    const s = this.scenario;
+    const volOn = !!s.volumetric && this.q.volSteps > 0;
+    this.volPass.enabled = volOn && this.volumetric.updateFrame(this.camera, s.sun, this.elapsed);
+    s.volumetricActive = this.volPass.enabled;
+    // sin volumétrica (calidad baja) se usa la niebla analítica de respaldo
+    this.atmosphere.uniforms.get('uEnabled').value = s.atmosphere && s.atmosphere.enabled !== false && !(this.volPass.enabled && s.atmosphere.fallbackOnly) ? 1 : 0;
     this.renderer.shadowMap.needsUpdate = true;
     this.composer.render(dt);
 

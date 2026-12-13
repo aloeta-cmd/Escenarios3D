@@ -8,7 +8,8 @@ export const SCENARIOS = [
   },
   {
     id: 'bosque', nombre: 'Bosque al amanecer', lugar: 'Bosque templado',
-    descripcion: 'Niebla volumétrica entre troncos, rayos de luz y sotobosque.',
+    descripcion: 'Niebla volumétrica entre abetos, rayos de sol y un sendero entre helechos.',
+    load: () => import('./bosque/index.js'),
     tint: 'linear-gradient(160deg,#e8e3c3 0%,#7d9a6a 50%,#1f3326 100%)',
   },
   {

@@ -42,7 +42,10 @@ export class AtmosphereEffect extends Effect {
         if (uUseCube > 0.5) {
           // color del cielo en el horizonte en esa dirección: la niebla se funde con el cielo
           vec3 hd = normalize(vec3(rd.x, max(rd.y, 0.0) * 0.5 + 0.015, rd.z));
-          fogCol = textureCube(uSkyCube, hd).rgb + uSunColor * sunAmt * 0.25;
+          vec3 sc = textureCube(uSkyCube, hd).rgb;
+          float m = max(sc.r, max(sc.g, sc.b));
+          sc *= min(1.0, 0.9 / max(m, 1e-4)); // el halo del sol no debe lavar la niebla
+          fogCol = sc + uSunColor * sunAmt * 0.25;
         }
         outputColor = vec4(mix(inputColor.rgb, fogCol, f), inputColor.a);
       }`, {
