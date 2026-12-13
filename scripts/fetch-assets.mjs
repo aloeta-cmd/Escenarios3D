@@ -24,6 +24,10 @@ const TEXTURES = [
   ['red_brick_03', '1k', 1024],
   ['painted_plaster_wall', '1k', 1024],
   ['concrete_wall_008', '1k', 1024],
+  // interior
+  ['wood_floor', '2k', 2048],
+  ['concrete_wall_007', '1k', 1024],
+  ['oak_veneer_01', '1k', 1024],
 ];
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 
@@ -32,6 +36,8 @@ const MODELS = [
   'fern_02', 'rock_moss_set_01', 'dead_tree_trunk', 'tree_stump_01',
   'street_lamp_02', 'covered_car', 'metal_trash_can', 'modular_fire_escape', 'rollershutter_door',
   'utility_box_01', 'water_manhole_cover', 'exterior_aircon_unit',
+  'sofa_02', 'modern_arm_chair_01', 'coffee_table_round_01', 'potted_plant_02', 'potted_plant_04',
+  'steel_frame_shelves_01', 'modern_ceiling_lamp_01', 'wooden_table_02', 'Ottoman_01',
 ];
 
 const exists = async (p) => fs.access(p).then(() => true, () => false);

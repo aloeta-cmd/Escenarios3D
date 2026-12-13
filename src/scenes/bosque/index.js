@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { loadPBR } from '../../core/textures.js';
-import { createSky, sunDirection, sunRelative } from '../../core/sky.js';
+import { createSky, sunDirection, celestial, createStars } from '../../core/sky.js';
 import { mulberry32, createNoise2D } from '../../core/noise.js';
 import { isMobile } from '../../core/quality.js';
 import { createForestTerrain, buildGroundGeometry, createForestGroundMaterial } from './ground.js';
@@ -98,6 +98,8 @@ export default {
       turbidity: 5, rayleigh: 1.6, mieCoefficient: 0.004, mieDirectionalG: 0.82, cloudCoverage: 0.22, cloudElevation: 0.6,
     });
     scene.add(sky.sky);
+    const stars = createStars();
+    scene.add(stars);
     scene.environment = sky.envMap;
     scene.environmentIntensity = 0.55;
 
@@ -255,23 +257,29 @@ export default {
       bounds: [BOUNDS[0] + 15, BOUNDS[1] + 15, BOUNDS[2] - 15, BOUNDS[3] - 15],
       heightAt: height, walkSpeed: 1,
       view, shots,
-      timeOfDay: { min: 1, max: 60, value: SUN_ELEV },
-      setSunElevation(deg, regenerate = true) {
-        sunDir.copy(sunDirection(deg, SUN_AZ));
-        const env = sky.setSun(sunDir, regenerate);
+      timeOfDay: { min: -12, max: 60, value: SUN_ELEV, az: SUN_AZ, side: 'am', maxElev: 55 },
+      autoEV: 0,
+      setSunElevation(deg, regenerate = true, az = SUN_AZ) {
+        const c = celestial(SUN_ELEV, deg, az);
+        sunDir.copy(c.dir);
+        const env = sky.setSun(sunDirection(deg, az), regenerate);
         if (regenerate) scene.environment = env;
-        const r = sunRelative(SUN_ELEV, deg);
-        sun.color.copy(sunColor).multiply(r.color);
-        sun.intensity = 4.2 * r.intensity;
+        sun.color.copy(sunColor).multiply(c.color);
+        sun.intensity = 4.2 * c.intensity;
+        const dim = 1 - 0.93 * c.night;
         folUniforms.uSunDirW.value.copy(sunDir);
-        folUniforms.uSunCol.value.copy(sunColor).multiply(r.color).multiplyScalar(1.4 * r.intensity);
+        folUniforms.uSunCol.value.copy(sunColor).multiply(c.color).multiplyScalar(1.4 * c.intensity);
         grass.userData.uniforms.uSunDirW.value.copy(sunDir);
-        grass.userData.uniforms.uSunCol.value.copy(sunColor).multiply(r.color).multiplyScalar(r.intensity);
-        volumetric.sunColor.copy(sunColor).multiply(r.color).multiplyScalar(9.0 * r.intensity);
-        atmosphere.sunColor.setRGB(1.3, 0.85, 0.55).multiply(r.color);
+        grass.userData.uniforms.uSunCol.value.copy(sunColor).multiply(c.color).multiplyScalar(c.intensity);
+        volumetric.sunColor.copy(sunColor).multiply(c.color).multiplyScalar(9.0 * c.intensity);
+        volumetric.ambient.setRGB(0.12, 0.125, 0.14).multiplyScalar(dim);
+        atmosphere.sunColor.setRGB(1.3, 0.85, 0.55).multiply(c.color).multiplyScalar(Math.min(1, c.intensity));
+        stars.setNight(c.night);
+        this.autoEV = c.ev;
       },
       update(dt, t, cam) {
         sky.update(t);
+        stars.material.uniforms.uTime.value = t;
         folUniforms.uTime.value = t;
         grass.userData.uniforms.uTime.value = t;
         forest.update(cam.position);

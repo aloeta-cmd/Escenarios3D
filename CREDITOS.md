@@ -37,11 +37,28 @@ Se descargan en glTF y sus texturas se convierten a WebP.
 | Water Manhole Cover | Tapas de registro | https://polyhaven.com/a/water_manhole_cover |
 | Exterior Aircon Unit | Aparatos de aire acondicionado | https://polyhaven.com/a/exterior_aircon_unit |
 
+### Casa de hormigón (texturas y modelos de Poly Haven, CC0)
+| Recurso | Uso | Enlace |
+|---|---|---|
+| Wood Floor | Tarima del salón | https://polyhaven.com/a/wood_floor |
+| Concrete Wall 007 | Hormigón visto | https://polyhaven.com/a/concrete_wall_007 |
+| Oak Veneer 01 | Mueble bajo y encimera | https://polyhaven.com/a/oak_veneer_01 |
+| Sofa 02 | Sofá | https://polyhaven.com/a/sofa_02 |
+| Modern Arm Chair 01 | Butacas | https://polyhaven.com/a/modern_arm_chair_01 |
+| Coffee Table Round 01 | Mesa de centro | https://polyhaven.com/a/coffee_table_round_01 |
+| Ottoman 01 | Puf | https://polyhaven.com/a/Ottoman_01 |
+| Wooden Table 02 | Mesa de comedor | https://polyhaven.com/a/wooden_table_02 |
+| Steel Frame Shelves 01 | Estantería | https://polyhaven.com/a/steel_frame_shelves_01 |
+| Modern Ceiling Lamp 01 | Lámparas colgantes | https://polyhaven.com/a/modern_ceiling_lamp_01 |
+| Potted Plant 02 y 04 | Plantas | https://polyhaven.com/a/potted_plant_02 · https://polyhaven.com/a/potted_plant_04 |
+
 ## Generado por código
 - Terreno costero, farallones, hierba, geometría de las rocas y mapa de normales del agua: procedurales.
 - Abetos: geometría generada por código (tronco, verticilos de ramas y tarjetas de ramitas) con las texturas de Fir Tree 01.
 - Relieve del bosque, sendero y claro: procedurales.
 - Ciudad: edificios, ventanas con interiores simulados, charcos, ondas de lluvia, letreros de neón (texto dibujado en canvas), lluvia y cielo nocturno: procedurales.
+- Casa de hormigón: arquitectura, alfombra y sonda de luz interior: generadas por código; el abeto del patio reutiliza el generador del bosque.
+- Estrellas y tinte del cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).
 
 ## Software

@@ -6,7 +6,7 @@ import { createCoastHeight, buildTerrainGeometry, buildHeightTexture } from './t
 import { Ocean } from './ocean.js';
 import { createGrass, createRocks } from './vegetation.js';
 import { isMobile } from '../../core/quality.js';
-import { createSky, sunDirection, sunRelative } from '../../core/sky.js';
+import { createSky, sunDirection, celestial, createStars } from '../../core/sky.js';
 
 const BOUNDS = [-700, -650, 520, 650];
 
@@ -38,6 +38,8 @@ export default {
       cloudCoverage: 0.32, cloudDensity: 0.45, cloudElevation: 0.55, cloudScale: 0.00025,
     });
     scene.add(skyObj.sky);
+    const stars = createStars();
+    scene.add(stars);
     scene.environment = skyObj.envMap;
     scene.environmentIntensity = 0.7;
 
@@ -165,23 +167,31 @@ export default {
       bounds: [BOUNDS[0] + 20, BOUNDS[1] + 20, BOUNDS[2] - 20, BOUNDS[3] - 20],
       heightAt: height,
       view, shots,
-      timeOfDay: { min: -3, max: 50, value: SUN_ELEV },
-      /** Mueve el sol (modo foto). regenerate=false durante el arrastre, true al soltar. */
-      setSunElevation(deg, regenerate = true) {
-        sunDir.copy(sunDirection(deg, SUN_AZ));
-        const env = skyObj.setSun(sunDir, regenerate);
+      timeOfDay: { min: -12, max: 50, value: SUN_ELEV, az: SUN_AZ, side: 'pm', maxElev: 50 },
+      autoEV: 0,
+      /** Mueve el sol (o la luna de noche). regenerate=false durante el arrastre, true al soltar. */
+      setSunElevation(deg, regenerate = true, az = SUN_AZ) {
+        const c = celestial(SUN_ELEV, deg, az);
+        sunDir.copy(c.dir);
+        const env = skyObj.setSun(sunDirection(deg, az), regenerate);
         if (regenerate) scene.environment = env;
-        const r = sunRelative(SUN_ELEV, deg);
-        sun.color.copy(sunColor).multiply(r.color);
-        sun.intensity = 5.5 * r.intensity;
+        sun.color.copy(sunColor).multiply(c.color);
+        sun.intensity = 5.5 * c.intensity;
+        const dim = 1 - 0.95 * c.night;
         ocean.uniforms.uSunDir.value.copy(sunDir);
-        ocean.uniforms.uSunColor.value.copy(sunColor).multiply(r.color).multiplyScalar(2.2 * r.intensity);
+        ocean.uniforms.uSunColor.value.copy(sunColor).multiply(c.color).multiplyScalar(2.2 * c.intensity * (c.moon ? 0.12 : 1));
+        ocean.uniforms.uSkyRefl.value.setRGB(0.5, 0.45, 0.5).multiplyScalar(dim);
+        ocean.uniforms.uAmbient.value.copy(ambient).multiplyScalar(dim);
         grass.userData.uniforms.uSunDirW.value.copy(sunDir);
-        grass.userData.uniforms.uSunCol.value.copy(sunColor).multiply(r.color).multiplyScalar(r.intensity);
-        atmosphere.sunColor.setRGB(1.4, 0.75, 0.42).multiply(r.color);
+        grass.userData.uniforms.uSunCol.value.copy(sunColor).multiply(c.color).multiplyScalar(c.intensity);
+        atmosphere.sunColor.setRGB(1.4, 0.75, 0.42).multiply(c.color).multiplyScalar(Math.min(1, c.intensity));
+        atmosphere.color.setRGB(0.55, 0.47, 0.5).multiplyScalar(dim);
+        stars.setNight(c.night);
+        this.autoEV = c.ev;
       },
       update(dt, t, camera) {
         skyObj.update(t);
+        stars.material.uniforms.uTime.value = t;
         ocean.update(t, camera);
         grass.material.userData && (grass.userData.uniforms.uTime.value = t);
       },

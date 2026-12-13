@@ -14,7 +14,8 @@ export const SCENARIOS = [
   },
   {
     id: 'interior', nombre: 'Casa de hormigón', lugar: 'Interior arquitectónico',
-    descripcion: 'Luz natural rasante, hormigón, madera y un patio interior.',
+    descripcion: 'Hormigón visto, madera y un patio con un abeto: haces de sol por el lucernario.',
+    load: () => import('./interior/index.js'),
     tint: 'linear-gradient(160deg,#f2ede4 0%,#b9ab95 50%,#4a4239 100%)',
   },
   {

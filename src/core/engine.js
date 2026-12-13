@@ -121,7 +121,10 @@ export class Engine {
   setDof(on) { this.dofEnabled = on; this.dofPass.enabled = on; }
 
   /** Compensación de exposición en pasos (EV) sobre la exposición del escenario. */
-  setExposureEV(ev) { this.exposureEV = ev; this.exposure.exposure = (this.baseExposure ?? 1) * Math.pow(2, ev); }
+  setExposureEV(ev) { this.exposureEV = ev; this._applyExposure(); }
+  _applyExposure() {
+    this.exposure.exposure = (this.baseExposure ?? 1) * Math.pow(2, (this.exposureEV ?? 0) + (this.scenario?.autoEV ?? 0));
+  }
 
   /** Enfoque manual a una distancia (m) delante de la cámara; null vuelve al enfoque automático. */
   setFocus(dist, bokeh) {
@@ -130,12 +133,47 @@ export class Engine {
   }
 
   /** Mueve el sol del escenario (si lo admite) y actualiza niebla y luz volumétrica. */
-  setSunElevation(deg, regenerate = true) {
+  setSunElevation(deg, regenerate = true, az = undefined) {
     const s = this.scenario;
     if (!s?.setSunElevation) return;
-    s.setSunElevation(deg, regenerate);
+    s.sunElevation = deg;
+    s.setSunElevation(deg, regenerate, az);
     if (s.atmosphere) this.atmosphere.configure(s.atmosphere);
     if (s.volumetric) this.volumetric.configure(s.volumetric);
+    this._applyExposure();
+  }
+
+  /**
+   * Ciclo día/noche: el sol recorre su arco (un día en `period` segundos), con la luna de noche.
+   * Empieza en la hora original del escenario, del lado de la mañana o de la tarde según tod.side.
+   */
+  setCycle(on, period = 180) {
+    const tod = this.scenario?.timeOfDay;
+    if (!tod) { this.cycle = null; return; }
+    if (on) {
+      const maxE = tod.maxElev ?? 55;
+      const a = Math.asin(THREE.MathUtils.clamp((this.scenario.sunElevation ?? tod.value) / maxE, -1, 1));
+      this.cycle = { theta: tod.side === 'pm' ? Math.PI - a : a, period, maxE, regen: 0 };
+    } else if (this.cycle) {
+      this.cycle = null;
+      this.setSunElevation(this.scenario.sunElevation, true, this.scenario.sunAz);
+    }
+    this.emit('cycle', !!this.cycle);
+  }
+
+  _updateCycle(dt) {
+    const c = this.cycle, s = this.scenario;
+    if (!c || !s?.timeOfDay) return;
+    c.theta = (c.theta + (dt * Math.PI * 2) / c.period) % (Math.PI * 2);
+    const deg = c.maxE * Math.sin(c.theta);
+    // de este a oeste durante el día; de noche sigue avanzando (la luna va en el lado opuesto)
+    const az = (s.timeOfDay.az ?? 0) + (c.theta / Math.PI - 0.5) * 110;
+    s.sunAz = az;
+    c.regen -= dt;
+    const regen = c.regen <= 0;
+    if (regen) c.regen = 0.4;
+    this.setSunElevation(deg, regen, az);
+    this.emit('sun', deg);
   }
 
   /** Renderiza un cuadro (opcionalmente a mayor resolución) y lo devuelve como PNG. */
@@ -176,9 +214,11 @@ export class Engine {
     this.renderPass.mainScene = scenario.scene;
     this.renderPass.scene = scenario.scene;
     this.aoPass.scene = scenario.scene;
+    Object.assign(this.aoPass.configuration, { aoRadius: 2.5, distanceFalloff: 1.0, intensity: 2.2 }, scenario.ao ?? {});
     this.dofPass.mainScene = scenario.scene;
     this.baseExposure = scenario.exposure ?? 1;
     this.exposureEV = 0;
+    this.cycle = null;
     this.exposure.exposure = this.baseExposure;
     this.focusDistance = null;
     this.bloom.intensity = scenario.bloom ?? 0.6;
@@ -244,6 +284,7 @@ export class Engine {
     if (!this.scenario) return;
     this.renderer.info.reset();
     this.controls?.update(dt);
+    this._updateCycle(dt);
     this.scenario.update?.(dt, this.elapsed, this.camera);
     this._updateShadows();
     this.camera.updateMatrixWorld();

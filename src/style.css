@@ -143,3 +143,4 @@ body.photo-clean .photo { display: none; }
 .ph-hide { width: 100%; margin-top: 8px; background: transparent; border: 0; color: var(--muted); cursor: pointer; font-size: 12px; text-decoration: underline; }
 .photo-show { display: none; position: fixed; right: 16px; top: 16px; z-index: 20; }
 body.photo-clean .photo-show { display: inline-flex; }
+.chip.on { background: rgba(246,161,91,.28); border-color: rgba(246,161,91,.6); }

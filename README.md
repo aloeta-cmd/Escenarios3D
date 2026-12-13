@@ -8,7 +8,7 @@ Galería de escenarios 3D realistas que se recorren en el navegador, hechos con 
 |---|---|
 | Acantilados al atardecer (costa atlántica) | ✅ v0.1.0 |
 | Bosque al amanecer con niebla | ✅ v0.2.0 |
-| Casa de hormigón con luz natural | Próximamente |
+| Casa de hormigón con luz natural | ✅ v0.5.0 |
 | Ciudad mojada de noche | ✅ v0.3.0 |
 
 ## Qué incluye
@@ -17,6 +17,7 @@ Galería de escenarios 3D realistas que se recorren en el navegador, hechos con 
 - Océano con olas de Gerstner, reflejo planar, fresnel, transparencia según profundidad y espuma en la orilla.
 - Hierba instanciada con viento y translucidez a contraluz.
 - Niebla volumétrica con rayos de sol: marcha de rayos sobre el mapa de sombras del sol (dispersión Henyey-Greenstein).
+- Casa de hormigón: sonda de luz interior (captura cúbica del salón con rebotes acumulados), sol con sombras y haces de polvo por el ventanal, luz de cielo con luces de área y lámparas que se encienden al anochecer.
 - Ciudad de noche: asfalto mojado con charcos y reflejo planar con desenfoque según rugosidad, ondas de lluvia, ventanas con mapeo de interiores, neones con parpadeo y un grupo de luces dinámicas asignadas a los emisores más cercanos.
 - Bosque de abetos procedurales con tres niveles de detalle, helechos, rocas con musgo y troncos instanciados por bloques.
 - Cámara en órbita, recorrido en primera persona (teclado/ratón o táctil) y recorrido cinematográfico.
@@ -32,7 +33,8 @@ npm run assets   # vuelve a descargar las texturas de Poly Haven
 ## Galería, recorridos y modo foto
 - **Recorrido por todos los escenarios** (botón de la galería): encadena los planos cinematográficos de cada escenario con fundidos. En el modo cinemático la interfaz se oculta sola a los 3 s y aparecen franjas de cine.
 - **◀ ▶** (o las flechas del teclado) pasan al escenario anterior o siguiente con transición.
-- **Modo foto** (botón *Foto* o tecla **P**): congela el plano, oculta la interfaz y permite ajustar exposición, desenfoque (distancia e intensidad) y la hora del día en la costa y el bosque; descarga PNG a resolución de pantalla o doble. **H** oculta el panel.
+- **Modo foto** (botón *Foto* o tecla **P**): congela el plano, oculta la interfaz y permite ajustar exposición, desenfoque (distancia e intensidad) y la hora del día en la costa, el bosque y la casa; descarga PNG a resolución de pantalla o doble. **H** oculta el panel.
+- **Ciclo día/noche** (botón o tecla **C**) en la costa, el bosque y la casa: un día en unos 3 minutos, con luna, estrellas y exposición automática.
 
 ## Instalar como app
 Escenarios 3D es una PWA: en Chrome/Edge aparece el botón **Instalar app** en la galería (o el icono de instalar en la barra de direcciones); en iPhone/iPad, Safari → Compartir → *Añadir a pantalla de inicio*. Los escenarios ya visitados funcionan sin conexión. Cuando hay una versión nueva aparece el aviso «Nueva versión disponible».

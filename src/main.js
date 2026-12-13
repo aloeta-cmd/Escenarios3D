@@ -84,6 +84,8 @@ function ensureEngine() {
   engine.on((type, data) => {
     if (type === 'fps') $('#fps').textContent = `${Math.round(data)} FPS · ${labelQ(engine.level)}`;
     if (type === 'quality') syncQualitySelect();
+    if (type === 'cycle') { $('#cycle-btn').setAttribute('aria-pressed', String(data)); $('#cycle-btn').classList.toggle('on', data); }
+    if (type === 'sun' && photo.on) photo.syncSun(data);
   });
   syncQualitySelect();
 }
@@ -128,6 +130,8 @@ async function open(id) {
     if (current !== id) return;
     rig.setScenario(scenario);
     rig.mode = null;
+    $('#cycle-btn').classList.toggle('hidden', !scenario.timeOfDay);
+    $('#cycle-btn').classList.remove('on');
     $('#scene-name').textContent = def.nombre;
     $('#scene-place').textContent = def.lugar;
     document.title = `${def.nombre} · Escenarios 3D`;
@@ -256,6 +260,7 @@ const photo = (() => {
   $('#ph-dof').addEventListener('change', applyDof);
   $('#ph-focus').addEventListener('input', () => { applyDof(); syncOutputs(); });
   $('#ph-bokeh').addEventListener('input', () => { applyDof(); syncOutputs(); });
+  $('#ph-tod').addEventListener('pointerdown', () => engine.cycle && engine.setCycle(false));
   $('#ph-tod').addEventListener('input', (e) => { st.sun = +e.target.value; engine.setSunElevation(st.sun, false); syncOutputs(); });
   $('#ph-tod').addEventListener('change', (e) => { st.sun = +e.target.value; engine.setSunElevation(st.sun, true); });
   $('#ph-reset').addEventListener('click', () => {
@@ -290,6 +295,7 @@ const photo = (() => {
 
   return {
     get on() { return st.on; }, enter, exit, resetScene,
+    syncSun(deg) { $('#ph-tod').value = deg; st.sun = deg; syncOutputs(); },
     toggle() { st.on ? exit() : enter(); },
     toggleClean() { if (st.on) document.body.classList.toggle('photo-clean'); },
   };
@@ -303,6 +309,11 @@ $('#next').addEventListener('click', () => { tour = false; step(1); });
 $('#tour').addEventListener('click', () => {
   tour = true;
   if (current) step(1); else location.hash = AVAILABLE[0].id;
+});
+$('#cycle-btn').addEventListener('click', () => {
+  const on = !engine?.cycle;
+  engine?.setCycle(on);
+  if (on) showHint('Ciclo día/noche: un día completo en 3 minutos', 2500);
 });
 $('#quality').addEventListener('change', (e) => engine?.setLevel(e.target.value));
 $('#dof').addEventListener('change', (e) => { if (engine) { engine.dofUser = e.target.checked; engine.setDof(e.target.checked); } });
@@ -323,6 +334,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Digit2') rig.setMode('walk');
   if (e.code === 'Digit3') rig.setMode('cinematic');
   if (e.code === 'KeyF') toggleFullscreen();
+  if (e.code === 'KeyC' && engine.scenario?.timeOfDay) $('#cycle-btn').click();
   if (rig.mode !== 'walk' && e.code === 'ArrowLeft') { tour = false; step(-1); }
   if (rig.mode !== 'walk' && e.code === 'ArrowRight') { tour = false; step(1); }
   if (e.code === 'Escape' && !document.pointerLockElement && rig.mode !== 'walk') location.hash = '';
