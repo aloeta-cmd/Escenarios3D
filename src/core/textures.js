@@ -1,19 +1,47 @@
 import * as THREE from 'three';
 
-const BASE = import.meta.env.BASE_URL + 'assets/textures/';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 
-/** Carga diff/nor/arm (WebP) de una textura PBR. */
-export function loadPBR(name, manager, renderer) {
-  const loader = new THREE.TextureLoader(manager);
-  const aniso = renderer.capabilities.getMaxAnisotropy();
-  const load = (map, srgb) => {
-    const t = loader.load(`${BASE}${name}/${map}.webp`);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = Math.min(8, aniso);
-    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-    return t;
+const BASE = import.meta.env.BASE_URL + 'assets/textures/';
+let ktx2 = null; // un único cargador (y su grupo de workers) para toda la sesión
+
+function ktx2Loader(renderer) {
+  if (!ktx2) ktx2 = new KTX2Loader().setTranscoderPath(import.meta.env.BASE_URL + 'basis/').detectSupport(renderer);
+  return ktx2;
+}
+
+/**
+ * Carga un juego PBR (diff/nor/arm) en KTX2 (ver scripts/encode-ktx2.mjs).
+ * Usa el LoadingManager de la escena para la barra de progreso.
+ */
+export async function loadPBR(name, manager, renderer) {
+  const loader = ktx2Loader(renderer);
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const load = async (map, srgb) => {
+    const url = `${BASE}${name}/${map}.ktx2`;
+    manager?.itemStart(url);
+    try {
+      const t = await loader.loadAsync(url);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = aniso;
+      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      t.needsUpdate = true;
+      return t;
+    } catch (e) {
+      manager?.itemError(url);
+      throw e;
+    } finally {
+      manager?.itemEnd(url);
+    }
   };
-  return { diff: load('diff', true), nor: load('nor', false), arm: load('arm', false) };
+  const [diff, nor, arm] = await Promise.all([load('diff', true), load('nor', false), load('arm', false)]);
+  return { diff, nor, arm };
+}
+
+/** Varios juegos en paralelo: loadPBRSets({ roca: 'rock_face_04', … }) → { roca: {diff,nor,arm}, … } */
+export async function loadPBRSets(sets, manager, renderer) {
+  const entries = await Promise.all(Object.entries(sets).map(async ([k, name]) => [k, await loadPBR(name, manager, renderer)]));
+  return Object.fromEntries(entries);
 }
 
 /** Mapa de normales tileable generado por código: suma de ondas con frecuencias enteras. */

@@ -4,7 +4,7 @@ import {
   SMAAEffect, SMAAPreset, VignetteEffect, DepthOfFieldEffect,
 } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
-import { PRESETS, detectLevel, FpsMeter, LEVELS } from './quality.js';
+import { PRESETS, detectLevel, FpsMeter, LEVELS, adaptLevel, gpuName, rememberLevel } from './quality.js';
 import { AtmosphereEffect } from './atmosphere.js';
 import { VolumetricLightEffect } from './volumetric.js';
 
@@ -310,17 +310,12 @@ export class Engine {
   _autoAdjust() {
     if (!this.autoQuality || document.hidden) return;
     this.autoTimer++;
-    if (this.autoTimer < 8) return; // ~4 s de calentamiento
-    const avg = this.fps.average(6);
-    const idx = LEVELS.indexOf(this.level);
-    if (avg < 30 && idx > 0) {
-      this.setLevel(LEVELS[idx - 1], { auto: true });
+    const next = adaptLevel(this.level, this.fps.average(6), { ticks: this.autoTimer, raised: this._raised });
+    if (next) {
+      if (LEVELS.indexOf(next) > LEVELS.indexOf(this.level)) this._raised = true;
+      this.setLevel(next, { auto: true });
       this.fps.reset(); this.autoTimer = 0;
-    } else if (avg > 58 && idx < LEVELS.length - 1 && this.autoTimer > 20 && !this._raised) {
-      // subir una sola vez si sobra potencia
-      this._raised = true;
-      this.setLevel(LEVELS[idx + 1], { auto: true });
-      this.fps.reset(); this.autoTimer = 0;
+      rememberLevel(this.gpu ??= gpuName(this.renderer), next);
     }
   }
 }

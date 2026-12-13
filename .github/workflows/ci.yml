@@ -2,13 +2,17 @@ name: CI
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  calidad:
+    name: Lint, pruebas y humo
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,6 +22,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Pruebas unitarias (Vitest)
+        run: npm test
       - run: npm run build
       - name: Comprobar version.json
         run: test -s dist/version.json && cat dist/version.json
@@ -26,3 +34,7 @@ jobs:
           test -s dist/sw.js && test -s dist/manifest.webmanifest
           node -e "JSON.parse(require('fs').readFileSync('dist/manifest.webmanifest','utf8'))"
           grep -q 'rel="manifest"' dist/index.html
+      - name: Prueba de humo (cada escenario en Chrome sin GPU) y presupuestos
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/smoke.mjs --sin-build

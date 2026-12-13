@@ -144,3 +144,9 @@ body.photo-clean .photo { display: none; }
 .photo-show { display: none; position: fixed; right: 16px; top: 16px; z-index: 20; }
 body.photo-clean .photo-show { display: inline-flex; }
 .chip.on { background: rgba(246,161,91,.28); border-color: rgba(246,161,91,.6); }
+
+/* Accesibilidad: foco visible con teclado y menos movimiento si el sistema lo pide */
+:focus-visible { outline: 2px solid #f6a15b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

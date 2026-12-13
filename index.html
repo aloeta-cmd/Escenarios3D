@@ -59,15 +59,15 @@
         <span id="fps" class="chip mono" title="Cuadros por segundo">— FPS</span>
         <button id="cycle-btn" class="chip hidden" title="Ciclo día/noche (C)" aria-pressed="false">Ciclo día/noche</button>
         <button id="photo-btn" class="chip" title="Modo foto (P)">Foto</button>
-        <button id="fullscreen" class="chip" title="Pantalla completa (F)">⛶</button>
+        <button id="fullscreen" class="chip" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
       </div>
     </div>
 
     <div class="bottom">
       <div class="seg" role="tablist" aria-label="Modo de cámara">
-        <button data-mode="orbit" title="Órbita (1)">Órbita</button>
-        <button data-mode="walk" title="Recorrido en primera persona (2)">Recorrido</button>
-        <button data-mode="cinematic" title="Recorrido cinematográfico (3)">Cinemático</button>
+        <button role="tab" data-mode="orbit" title="Órbita (1)">Órbita</button>
+        <button role="tab" data-mode="walk" title="Recorrido en primera persona (2)">Recorrido</button>
+        <button role="tab" data-mode="cinematic" title="Recorrido cinematográfico (3)">Cinemático</button>
       </div>
       <label class="chip select">Calidad
         <select id="quality">

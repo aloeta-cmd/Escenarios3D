@@ -50,7 +50,7 @@ for (const [asset, res, size] of TEXTURES) {
   let f = null;
   for (const [short, key] of Object.entries(MAPS)) {
     const dest = path.join(dir, `${short}.webp`);
-    if (await exists(dest)) continue;
+    if (await exists(dest) || await exists(dest.replace(/\.webp$/, ".ktx2"))) continue;
     f ??= await files(asset);
     await sharp(await get(f[key][res].jpg.url)).resize(size, size)
       .webp({ quality: short === 'nor' ? 90 : 82 }).toFile(dest);
@@ -82,7 +82,7 @@ for (const [asset, res, size] of TEXTURES) {
 for (const asset of MODELS) {
   const dir = path.join(MODEL_OUT, asset);
   const gltfPath = path.join(dir, `${asset}.gltf`);
-  if (await exists(gltfPath)) continue;
+  if (await exists(gltfPath) || await exists(path.join(dir, `${asset}.glb`))) continue;
   await fs.mkdir(dir, { recursive: true });
   const f = await files(asset);
   const entry = f.gltf['1k'].gltf;
@@ -114,3 +114,9 @@ for (const asset of MODELS) {
   await fs.writeFile(gltfPath, JSON.stringify(gltf));
   console.log('✓ modelo', asset);
 }
+
+// empaqueta los modelos nuevos en .glb con meshopt y borra los originales
+const { execFileSync } = await import('node:child_process');
+execFileSync(process.execPath, ['scripts/optimize-models.mjs', '--borrar-originales'], { stdio: 'inherit' });
+// y las texturas PBR a KTX2
+execFileSync(process.execPath, ['scripts/encode-ktx2.mjs', '--borrar-webp'], { stdio: 'inherit' });

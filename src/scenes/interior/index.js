@@ -1,11 +1,9 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { loadPBR } from '../../core/textures.js';
+import { createModelLoader } from '../../core/assets.js';
+import { loadPBRSets } from '../../core/textures.js';
 import { createSky, sunDirection, celestial, createStars } from '../../core/sky.js';
 import { createFirVariants, createFoliageMaterial } from '../bosque/trees.js';
 
-const MODELS = import.meta.env.BASE_URL + 'assets/models/';
 const TEX = import.meta.env.BASE_URL + 'assets/textures/';
 
 // Planta (metros): salón x∈[-8,8], z∈[-5,5]; ventanal en z=5; patio hasta z=14.
@@ -98,17 +96,14 @@ function rugTexture() {
 
 export default {
   async create({ renderer, onProgress, quality }) {
+    // tablas LTC de las luces de área: chunk aparte, compartible con otros escenarios
+    const { RectAreaLightUniformsLib } = await import('three/addons/lights/RectAreaLightUniformsLib.js');
     RectAreaLightUniformsLib.init();
     const manager = new THREE.LoadingManager();
     const done = new Promise((res) => { manager.onLoad = res; manager.onError = (u) => console.warn('No se pudo cargar', u); });
     manager.onProgress = (_u, l, t) => onProgress?.(0.1 + 0.6 * (l / t), 'Texturas y muebles');
 
-    const tex = {
-      wood: loadPBR('wood_floor', manager, renderer),
-      concrete: loadPBR('concrete_wall_007', manager, renderer),
-      oak: loadPBR('oak_veneer_01', manager, renderer),
-      gravel: loadPBR('rocky_trail', manager, renderer),
-    };
+    const texP = loadPBRSets({ wood: 'wood_floor', concrete: 'concrete_wall_007', oak: 'oak_veneer_01', gravel: 'rocky_trail' }, manager, renderer);
     const tl = new THREE.TextureLoader(manager);
     const twig = tl.load(TEX + 'fir_tree_01/twig.webp');
     twig.colorSpace = THREE.SRGBColorSpace; twig.anisotropy = 4;
@@ -116,10 +111,10 @@ export default {
     bark.diff.colorSpace = THREE.SRGBColorSpace;
     for (const t of Object.values(bark)) t.wrapS = t.wrapT = THREE.RepeatWrapping;
 
-    const gl = new GLTFLoader(manager);
-    const loadModel = (name) => new Promise((res) => gl.load(`${MODELS}${name}/${name}.gltf`, (g) => res(g.scene), undefined, () => res(null)));
+    const loadModel = createModelLoader(manager);
     const names = ['sofa_02', 'modern_arm_chair_01', 'coffee_table_round_01', 'potted_plant_02', 'potted_plant_04', 'steel_frame_shelves_01', 'modern_ceiling_lamp_01', 'wooden_table_02', 'Ottoman_01'];
     const modelsP = Promise.all(names.map(loadModel));
+    const tex = await texP;
 
     const scene = new THREE.Scene();
 

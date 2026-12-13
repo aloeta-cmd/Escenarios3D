@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { loadPBR } from '../../core/textures.js';
+import { createModelLoader } from '../../core/assets.js';
+import { loadPBRSets } from '../../core/textures.js';
 import { createSky, sunDirection, celestial, createStars } from '../../core/sky.js';
 import { mulberry32, createNoise2D } from '../../core/noise.js';
 import { isMobile } from '../../core/quality.js';
@@ -9,7 +9,6 @@ import { createFirVariants, createFoliageMaterial, Forest } from './trees.js';
 import { createGrass } from '../costa/vegetation.js';
 
 const BOUNDS = [-330, -330, 330, 330];
-const MODELS = import.meta.env.BASE_URL + 'assets/models/';
 const TEX = import.meta.env.BASE_URL + 'assets/textures/';
 
 function shuffle(arr, rand) {
@@ -69,9 +68,7 @@ export default {
     const done = new Promise((res, rej) => { manager.onLoad = res; manager.onError = (u) => console.warn('No se pudo cargar', u); });
     manager.onProgress = (_u, l, t) => onProgress?.(0.1 + 0.55 * (l / t), 'Texturas y modelos');
 
-    const floor = loadPBR('brown_mud_leaves_01', manager, renderer);
-    const trail = loadPBR('rocky_trail', manager, renderer);
-    const moss = loadPBR('mossy_rock', manager, renderer);
+    const texP = loadPBRSets({ floor: 'brown_mud_leaves_01', trail: 'rocky_trail', moss: 'mossy_rock' }, manager, renderer);
     const tl = new THREE.TextureLoader(manager);
     const twig = tl.load(TEX + 'fir_tree_01/twig.webp');
     twig.colorSpace = THREE.SRGBColorSpace; twig.anisotropy = 4;
@@ -81,9 +78,9 @@ export default {
     bark.diff.colorSpace = THREE.SRGBColorSpace;
     for (const t of Object.values(bark)) t.wrapS = t.wrapT = THREE.RepeatWrapping;
 
-    const gl = new GLTFLoader(manager);
-    const loadModel = (name) => new Promise((res) => gl.load(`${MODELS}${name}/${name}.gltf`, (g) => res(g.scene), undefined, () => res(null)));
+    const loadModel = createModelLoader(manager);
     const modelsP = Promise.all(['fern_02', 'rock_moss_set_01', 'dead_tree_trunk', 'tree_stump_01'].map(loadModel));
+    const { floor, trail, moss } = await texP;
 
     const scene = new THREE.Scene();
     const terrain = createForestTerrain(5);

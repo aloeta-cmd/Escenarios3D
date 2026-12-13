@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { loadPBR } from '../../core/textures.js';
+import { loadPBRSets } from '../../core/textures.js';
 import { createTerrainMaterial, createRockMaterial } from '../../core/materials.js';
 import { mulberry32 } from '../../core/noise.js';
 import { createCoastHeight, buildTerrainGeometry, buildHeightTexture } from './terrain.js';
@@ -19,10 +19,8 @@ export default {
     const manager = new THREE.LoadingManager();
     const done = new Promise((res) => { manager.onLoad = res; });
     manager.onProgress = (_u, loaded, total) => onProgress?.(0.1 + 0.6 * (loaded / total), 'Texturas');
-    const rock = loadPBR('rock_face_04', manager, renderer);
-    const sand = loadPBR('coast_sand_05', manager, renderer);
-    const grassT = loadPBR('grass_path_2', manager, renderer);
-    const boulder = loadPBR('rock_boulder_dry', manager, renderer);
+    const { rock, sand, grassT, boulder } = await loadPBRSets(
+      { rock: 'rock_face_04', sand: 'coast_sand_05', grassT: 'grass_path_2', boulder: 'rock_boulder_dry' }, manager, renderer);
 
     const scene = new THREE.Scene();
     const { height, coastX, STACKS } = createCoastHeight(11);

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { loadPBR } from '../../core/textures.js';
+import { createModelLoader } from '../../core/assets.js';
+import { loadPBRSets } from '../../core/textures.js';
 import { mulberry32 } from '../../core/noise.js';
 import { isMobile } from '../../core/quality.js';
 import { PlanarReflection } from '../../core/reflector.js';
@@ -9,7 +9,6 @@ import { buildStreet, streetHeight } from './street.js';
 import { createNeonAtlas, createNeonMesh, createHalos, H_WORDS, V_WORDS, NEON_COLORS } from './neon.js';
 import { createRain } from './rain.js';
 
-const MODELS = import.meta.env.BASE_URL + 'assets/models/';
 const LIGHTS_BY_LEVEL = { bajo: 6, medio: 10, alto: 14, ultra: 18 };
 
 /** Prepara las mallas de un glTF para instanciarlas (opcionalmente una sola pieza, centrada en planta y apoyada en y=0). */
@@ -120,17 +119,13 @@ export default {
     const done = new Promise((res) => { manager.onLoad = res; manager.onError = (u) => console.warn('No se pudo cargar', u); });
     manager.onProgress = (_u, l, t) => onProgress?.(0.1 + 0.6 * (l / t), 'Texturas y modelos');
 
-    const tex = {
-      asphalt: loadPBR('asphalt_02', manager, renderer),
-      pavement: loadPBR('concrete_floor_worn_001', manager, renderer),
-      brick: loadPBR('red_brick_03', manager, renderer),
-      plaster: loadPBR('painted_plaster_wall', manager, renderer),
-      concrete: loadPBR('concrete_wall_008', manager, renderer),
-    };
-    const gl = new GLTFLoader(manager);
-    const loadModel = (name) => new Promise((res) => gl.load(`${MODELS}${name}/${name}.gltf`, (g) => res(g.scene), undefined, () => res(null)));
+    const texP = loadPBRSets({
+      asphalt: 'asphalt_02', pavement: 'concrete_floor_worn_001', brick: 'red_brick_03', plaster: 'painted_plaster_wall', concrete: 'concrete_wall_008',
+    }, manager, renderer);
+    const loadModel = createModelLoader(manager);
     const modelNames = ['street_lamp_02', 'covered_car', 'metal_trash_can', 'modular_fire_escape', 'rollershutter_door', 'utility_box_01', 'water_manhole_cover', 'exterior_aircon_unit'];
     const modelsP = Promise.all(modelNames.map(loadModel));
+    const tex = await texP;
 
     const scene = new THREE.Scene();
     const mobile = isMobile();

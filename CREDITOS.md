@@ -66,3 +66,5 @@ Se descargan en glTF y sus texturas se convierten a WebP.
 - [postprocessing](https://github.com/pmndrs/postprocessing) — Zlib
 - [N8AO](https://github.com/N8python/n8ao) — CC0
 - [Vite](https://vitejs.dev) — MIT
+- [Basis Universal](https://github.com/BinomialLLC/basis_universal) (transcodificador en `public/basis/`, vía three.js) — Apache-2.0
+- [meshoptimizer](https://github.com/zeux/meshoptimizer) — MIT · [glTF Transform](https://gltf-transform.dev) — MIT · [ktx2-encoder](https://github.com/gz65555/ktx2-encoder) — MIT (solo para generar los assets)

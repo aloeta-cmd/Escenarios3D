@@ -1,13 +1,16 @@
 {
   "name": "escenarios3d",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "assets": "node scripts/fetch-assets.mjs"
+    "preview": "vite preview --port 4310",
+    "assets": "node scripts/fetch-assets.mjs",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "n8ao": "^2.1.1",
@@ -15,8 +18,17 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "ktx2-encoder": "^0.6.0",
+    "meshoptimizer": "^1.3.0",
     "puppeteer-core": "^26.1.0",
     "sharp": "^0.35.6",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

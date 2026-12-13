@@ -39,10 +39,15 @@ npm run assets   # vuelve a descargar las texturas de Poly Haven
 ## Instalar como app
 Escenarios 3D es una PWA: en Chrome/Edge aparece el botón **Instalar app** en la galería (o el icono de instalar en la barra de direcciones); en iPhone/iPad, Safari → Compartir → *Añadir a pantalla de inicio*. Los escenarios ya visitados funcionan sin conexión. Cuando hay una versión nueva aparece el aviso «Nueva versión disponible».
 
-Comprobación automática: `node scripts/pwa-check.mjs http://localhost:4173/Escenarios3D/` (manifiesto, instalabilidad según Chrome, caché y carga sin conexión).
+Comprobación automática: `node scripts/pwa-check.mjs http://localhost:4310/Escenarios3D/` (manifiesto, instalabilidad según Chrome, caché y carga sin conexión).
 
 Parámetros de URL para pruebas: `?calidad=bajo|medio|alto|ultra`, `?modo=orbit|walk|cinematic`, `?plano=N&t=0.5` (fija un plano cinemático).
 
-Capturas: `node scripts/shot.mjs "http://localhost:4173/Escenarios3D/?modo=cinematic&plano=2&t=0.5#costa" shots/x.png` (con `npm run preview` en marcha).
+Capturas: `node scripts/shot.mjs "http://localhost:4310/Escenarios3D/?modo=cinematic&plano=2&t=0.5#costa" shots/x.png` (con `npm run preview` en marcha).
 
 Créditos de recursos en [CREDITOS.md](CREDITOS.md).
+
+## Desarrollo
+- `npm run lint`, `npm test` (Vitest) y `npm run smoke` (cada escenario en Chrome sin ventana, con presupuestos de tamaño): los tres se ejecutan en CI.
+- Arquitectura, carga diferida, assets (KTX2 y meshopt), calidad automática y **cómo añadir un escenario**: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
+- Historial de versiones: [CHANGELOG.md](CHANGELOG.md).

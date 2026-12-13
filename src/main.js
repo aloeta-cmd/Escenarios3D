@@ -1,5 +1,5 @@
-import { Engine } from './core/engine.js';
-import { CameraRig } from './core/controls.js';
+// El motor (three.js + postprocesado) se carga a demanda: la galería arranca sin él.
+const loadEngine = () => Promise.all([import('./core/engine.js'), import('./core/controls.js')]);
 import { SCENARIOS } from './scenes/index.js';
 import { setupPWA } from './pwa/register.js';
 
@@ -7,6 +7,7 @@ const $ = (s) => document.querySelector(s);
 const BASE = import.meta.env.BASE_URL;
 const AVAILABLE = SCENARIOS.filter((s) => s.load);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const idleCall = window.requestIdleCallback ?? ((f) => setTimeout(f, 1500));
 
 $('#version').textContent = __APP_VERSION__;
 
@@ -37,7 +38,10 @@ function buildGallery() {
         ${s.load ? `<img src="${BASE}assets/thumbs/${s.id}.webp" alt="" loading="lazy" onerror="this.remove()">` : '<span class="badge">Próximamente</span>'}
       </div>
       <div class="body"><div class="place">${s.lugar}</div><h2>${s.nombre}</h2><p>${s.descripcion}</p></div>`;
-    if (s.load) el.addEventListener('click', () => { tour = false; location.hash = s.id; });
+    if (s.load) {
+      el.addEventListener('click', () => { tour = false; location.hash = s.id; });
+      el.addEventListener('pointerenter', () => s.load().catch(() => {}), { once: true });
+    }
     wrap.appendChild(el);
   }
 }
@@ -53,7 +57,9 @@ async function veil(on, slow = false) {
 }
 
 // ── Motor y cámara ───────────────────────────────────────────────
-function ensureEngine() {
+async function ensureEngine() {
+  if (engine) return;
+  const [{ Engine }, { CameraRig }] = await loadEngine();
   if (engine) return;
   engine = new Engine($('#c'));
   rig = new CameraRig(engine, $('#c'), {
@@ -100,8 +106,9 @@ async function open(id) {
   const def = AVAILABLE.find((s) => s.id === id);
   if (!def) return closeViewer();
   if (current === id) return;
-  ensureEngine();
   current = id;
+  await ensureEngine();
+  if (current !== id) return;
   photo.exit();
   if (viewing || !$('#gallery').classList.contains('hidden')) await veil(true);
   if (current !== id) return;
@@ -146,6 +153,9 @@ async function open(id) {
     if (tour) showHint(`Recorrido por todos los escenarios · <b>${def.nombre}</b><br><small>Mueve el ratón o toca para ver los controles · <b>Esc</b> para salir</small>`, 4000);
     await wait(120); // primeros cuadros bajo el velo
     veil(false, true);
+    // precarga el código del siguiente escenario (recorrido y botón ▶)
+    const i = AVAILABLE.indexOf(def);
+    idleCall(() => AVAILABLE[(i + 1) % AVAILABLE.length].load().catch(() => {}));
   } catch (err) {
     console.error(err);
     $('#loading-step').textContent = 'No se pudo cargar el escenario: ' + err.message;
@@ -334,7 +344,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Digit2') rig.setMode('walk');
   if (e.code === 'Digit3') rig.setMode('cinematic');
   if (e.code === 'KeyF') toggleFullscreen();
-  if (e.code === 'KeyC' && engine.scenario?.timeOfDay) $('#cycle-btn').click();
+  if (e.code === 'KeyC' && engine?.scenario?.timeOfDay) $('#cycle-btn').click();
   if (rig.mode !== 'walk' && e.code === 'ArrowLeft') { tour = false; step(-1); }
   if (rig.mode !== 'walk' && e.code === 'ArrowRight') { tour = false; step(1); }
   if (e.code === 'Escape' && !document.pointerLockElement && rig.mode !== 'walk') location.hash = '';
@@ -342,5 +352,8 @@ addEventListener('keydown', (e) => {
 
 buildGallery();
 setupPWA({ showHint });
+// precarga en segundo plano: el motor cuando la galería está quieta y el escenario al pasar por su tarjeta
+idleCall(() => loadEngine().catch(() => {}), { timeout: 4000 });
+
 addEventListener('hashchange', () => { photo.resetScene(); route(); });
 route();
