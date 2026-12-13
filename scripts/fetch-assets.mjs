@@ -18,11 +18,21 @@ const TEXTURES = [
   ['brown_mud_leaves_01', '2k', 2048],
   ['rocky_trail', '1k', 1024],
   ['mossy_rock', '1k', 1024],
+  // ciudad
+  ['asphalt_02', '2k', 2048],
+  ['concrete_floor_worn_001', '1k', 1024],
+  ['red_brick_03', '1k', 1024],
+  ['painted_plaster_wall', '1k', 1024],
+  ['concrete_wall_008', '1k', 1024],
 ];
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 
 // Modelos glTF: se reescriben las texturas a WebP.
-const MODELS = ['fern_02', 'rock_moss_set_01', 'dead_tree_trunk', 'tree_stump_01'];
+const MODELS = [
+  'fern_02', 'rock_moss_set_01', 'dead_tree_trunk', 'tree_stump_01',
+  'street_lamp_02', 'covered_car', 'metal_trash_can', 'modular_fire_escape', 'rollershutter_door',
+  'utility_box_01', 'water_manhole_cover', 'exterior_aircon_unit',
+];
 
 const exists = async (p) => fs.access(p).then(() => true, () => false);
 const get = async (url) => Buffer.from(await (await fetch(url)).arrayBuffer());

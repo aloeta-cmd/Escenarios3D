@@ -13,6 +13,11 @@ Todas las texturas son de [Poly Haven](https://polyhaven.com), dominio público 
 | Rocky Trail | Sendero del bosque | https://polyhaven.com/a/rocky_trail |
 | Mossy Rock | Musgo en pendientes | https://polyhaven.com/a/mossy_rock |
 | Fir Tree 01 (solo texturas) | Atlas de ramitas y corteza de los abetos | https://polyhaven.com/a/fir_tree_01 |
+| Asphalt 02 | Calzada mojada (ciudad) | https://polyhaven.com/a/asphalt_02 |
+| Concrete Floor Worn 001 | Aceras | https://polyhaven.com/a/concrete_floor_worn_001 |
+| Red Brick 03 | Fachadas de ladrillo | https://polyhaven.com/a/red_brick_03 |
+| Painted Plaster Wall | Fachadas revocadas | https://polyhaven.com/a/painted_plaster_wall |
+| Concrete Wall 008 | Fachadas de hormigón y molduras | https://polyhaven.com/a/concrete_wall_008 |
 
 ## Modelos (CC0 · Poly Haven)
 Se descargan en glTF y sus texturas se convierten a WebP.
@@ -23,11 +28,20 @@ Se descargan en glTF y sus texturas se convierten a WebP.
 | Rock Moss Set 01 | Rocas con musgo | https://polyhaven.com/a/rock_moss_set_01 |
 | Dead Tree Trunk | Troncos caídos | https://polyhaven.com/a/dead_tree_trunk |
 | Tree Stump 01 | Tocones | https://polyhaven.com/a/tree_stump_01 |
+| Street Lamp 02 | Farolas de pared | https://polyhaven.com/a/street_lamp_02 |
+| Covered Car | Coches aparcados | https://polyhaven.com/a/covered_car |
+| Metal Trash Can | Cubos de basura | https://polyhaven.com/a/metal_trash_can |
+| Modular Fire Escape | Escaleras de incendios | https://polyhaven.com/a/modular_fire_escape |
+| Rollershutter Door | Persianas metálicas | https://polyhaven.com/a/rollershutter_door |
+| Utility Box 01 | Cajas eléctricas | https://polyhaven.com/a/utility_box_01 |
+| Water Manhole Cover | Tapas de registro | https://polyhaven.com/a/water_manhole_cover |
+| Exterior Aircon Unit | Aparatos de aire acondicionado | https://polyhaven.com/a/exterior_aircon_unit |
 
 ## Generado por código
 - Terreno costero, farallones, hierba, geometría de las rocas y mapa de normales del agua: procedurales.
 - Abetos: geometría generada por código (tronco, verticilos de ramas y tarjetas de ramitas) con las texturas de Fir Tree 01.
 - Relieve del bosque, sendero y claro: procedurales.
+- Ciudad: edificios, ventanas con interiores simulados, charcos, ondas de lluvia, letreros de neón (texto dibujado en canvas), lluvia y cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).
 
 ## Software

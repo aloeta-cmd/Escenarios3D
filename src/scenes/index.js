@@ -20,6 +20,7 @@ export const SCENARIOS = [
   {
     id: 'ciudad', nombre: 'Ciudad mojada de noche', lugar: 'Calle urbana',
     descripcion: 'Asfalto con charcos, neones reflejados y lluvia fina.',
+    load: () => import('./ciudad/index.js'),
     tint: 'linear-gradient(160deg,#ff3d81 0%,#3b2a7a 50%,#0b0d1a 100%)',
   },
 ];

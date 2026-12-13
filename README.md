@@ -9,7 +9,7 @@ Galería de escenarios 3D realistas que se recorren en el navegador, hechos con 
 | Acantilados al atardecer (costa atlántica) | ✅ v0.1.0 |
 | Bosque al amanecer con niebla | ✅ v0.2.0 |
 | Casa de hormigón con luz natural | Próximamente |
-| Ciudad mojada de noche | Próximamente |
+| Ciudad mojada de noche | ✅ v0.3.0 |
 
 ## Qué incluye
 - Materiales PBR con mezcla triplanar, iluminación por imagen a partir del cielo, sombras suaves que siguen a la cámara.
@@ -17,6 +17,7 @@ Galería de escenarios 3D realistas que se recorren en el navegador, hechos con 
 - Océano con olas de Gerstner, reflejo planar, fresnel, transparencia según profundidad y espuma en la orilla.
 - Hierba instanciada con viento y translucidez a contraluz.
 - Niebla volumétrica con rayos de sol: marcha de rayos sobre el mapa de sombras del sol (dispersión Henyey-Greenstein).
+- Ciudad de noche: asfalto mojado con charcos y reflejo planar con desenfoque según rugosidad, ondas de lluvia, ventanas con mapeo de interiores, neones con parpadeo y un grupo de luces dinámicas asignadas a los emisores más cercanos.
 - Bosque de abetos procedurales con tres niveles de detalle, helechos, rocas con musgo y troncos instanciados por bloques.
 - Cámara en órbita, recorrido en primera persona (teclado/ratón o táctil) y recorrido cinematográfico.
 - Calidad baja/media/alta/ultra con detección automática y ajuste según los FPS medidos.
