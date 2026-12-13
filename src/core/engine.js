@@ -120,6 +120,44 @@ export class Engine {
 
   setDof(on) { this.dofEnabled = on; this.dofPass.enabled = on; }
 
+  /** Compensación de exposición en pasos (EV) sobre la exposición del escenario. */
+  setExposureEV(ev) { this.exposureEV = ev; this.exposure.exposure = (this.baseExposure ?? 1) * Math.pow(2, ev); }
+
+  /** Enfoque manual a una distancia (m) delante de la cámara; null vuelve al enfoque automático. */
+  setFocus(dist, bokeh) {
+    this.focusDistance = dist;
+    if (bokeh != null) this.dof.bokehScale = bokeh;
+  }
+
+  /** Mueve el sol del escenario (si lo admite) y actualiza niebla y luz volumétrica. */
+  setSunElevation(deg, regenerate = true) {
+    const s = this.scenario;
+    if (!s?.setSunElevation) return;
+    s.setSunElevation(deg, regenerate);
+    if (s.atmosphere) this.atmosphere.configure(s.atmosphere);
+    if (s.volumetric) this.volumetric.configure(s.volumetric);
+  }
+
+  /** Renderiza un cuadro (opcionalmente a mayor resolución) y lo devuelve como PNG. */
+  async capture(scale = 1) {
+    const r = this.renderer;
+    const prev = r.getPixelRatio();
+    if (scale > 1) {
+      const maxW = 7680;
+      r.setPixelRatio(Math.min(prev * scale, maxW / window.innerWidth));
+      this.resize();
+    }
+    this.renderer.info.reset();
+    this.camera.updateMatrixWorld();
+    this.atmosphere.updateCamera(this.camera);
+    this.renderer.shadowMap.needsUpdate = true;
+    this.scenario?.update?.(0, this.elapsed, this.camera);
+    this.composer.render(0);
+    const blob = await new Promise((res) => this.canvas.toBlob(res, 'image/png'));
+    if (scale > 1) { r.setPixelRatio(prev); this.resize(); }
+    return blob;
+  }
+
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
     this.camera.aspect = w / h;
@@ -139,7 +177,10 @@ export class Engine {
     this.renderPass.scene = scenario.scene;
     this.aoPass.scene = scenario.scene;
     this.dofPass.mainScene = scenario.scene;
-    this.exposure.exposure = scenario.exposure ?? 1;
+    this.baseExposure = scenario.exposure ?? 1;
+    this.exposureEV = 0;
+    this.exposure.exposure = this.baseExposure;
+    this.focusDistance = null;
     this.bloom.intensity = scenario.bloom ?? 0.6;
     this.atmosphere.configure(scenario.atmosphere ?? { enabled: false });
     if (scenario.volumetric) this.volumetric.configure(scenario.volumetric);
@@ -206,6 +247,9 @@ export class Engine {
     this.scenario.update?.(dt, this.elapsed, this.camera);
     this._updateShadows();
     this.camera.updateMatrixWorld();
+    if (this.focusDistance != null && this.dofPass.enabled) {
+      this.dof.target = this.camera.getWorldDirection(this._focusTarget ??= new THREE.Vector3()).multiplyScalar(this.focusDistance).add(this.camera.position);
+    }
     this.atmosphere.updateCamera(this.camera);
     const s = this.scenario;
     const volOn = !!s.volumetric && this.q.volSteps > 0;

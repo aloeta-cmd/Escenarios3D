@@ -197,6 +197,7 @@ export class CameraRig {
       this.shotTime = 0;
       this.shotIndex = (this.shotIndex + 1) % shots.length;
       shot = shots[this.shotIndex];
+      if (this.shotIndex === 0) this.ui?.onCycle?.(); // se vieron todos los planos
     }
     const t = this.shotTime / shot.duration;
     const e = ease(t);

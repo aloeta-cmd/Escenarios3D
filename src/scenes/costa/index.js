@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { Sky } from 'three/addons/objects/Sky.js';
 import { loadPBR } from '../../core/textures.js';
 import { createTerrainMaterial, createRockMaterial } from '../../core/materials.js';
 import { mulberry32 } from '../../core/noise.js';
@@ -7,6 +6,7 @@ import { createCoastHeight, buildTerrainGeometry, buildHeightTexture } from './t
 import { Ocean } from './ocean.js';
 import { createGrass, createRocks } from './vegetation.js';
 import { isMobile } from '../../core/quality.js';
+import { createSky, sunDirection, sunRelative } from '../../core/sky.js';
 
 const BOUNDS = [-700, -650, 520, 650];
 
@@ -29,43 +29,17 @@ export default {
     const waterLevel = 0;
 
     // ── Sol y cielo ───────────────────────────────────────────────
-    const elevation = THREE.MathUtils.degToRad(3.2);
-    const azimuth = THREE.MathUtils.degToRad(18); // desde +X hacia +Z
-    const sunDir = new THREE.Vector3(Math.cos(elevation) * Math.cos(azimuth), Math.sin(elevation), Math.cos(elevation) * Math.sin(azimuth)).normalize();
+    const SUN_ELEV = 3.2, SUN_AZ = 18; // grados; azimut desde +X hacia +Z
+    const sunDir = sunDirection(SUN_ELEV, SUN_AZ);
     const sunColor = new THREE.Color(1.0, 0.56, 0.3);
-
-    const sky = new Sky();
-    sky.scale.setScalar(4000);
-    const su = sky.material.uniforms;
-    su.turbidity.value = 7;
-    su.rayleigh.value = 1.3;
-    su.mieCoefficient.value = 0.0035;
-    su.mieDirectionalG.value = 0.8;
-    su.sunPosition.value.copy(sunDir);
-    su.cloudCoverage.value = 0.32;
-    su.cloudDensity.value = 0.45;
-    su.cloudElevation.value = 0.55;
-    su.cloudScale.value = 0.00025;
-    scene.add(sky);
-
-    // entorno (IBL) a partir del propio cielo, sin disco solar
     onProgress?.(0.05, 'Cielo');
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envScene = new THREE.Scene();
-    const envSky = new Sky();
-    envSky.scale.setScalar(1000);
-    Object.assign(envSky.material.uniforms, THREE.UniformsUtils.clone(sky.material.uniforms));
-    envSky.material.uniforms.showSunDisc.value = 0;
-    envScene.add(envSky);
-    const envRT = pmrem.fromScene(envScene, 0, 0.1, 2000);
-    // cubo pequeño del cielo para teñir la niebla con el color exacto del horizonte
-    const skyCubeRT = new THREE.WebGLCubeRenderTarget(64, { type: THREE.HalfFloatType });
-    const cubeCam = new THREE.CubeCamera(0.1, 2000, skyCubeRT);
-    cubeCam.update(renderer, envScene);
-    scene.environment = envRT.texture;
+    const skyObj = createSky(renderer, sunDir, {
+      turbidity: 7, rayleigh: 1.3, mieCoefficient: 0.0035, mieDirectionalG: 0.8,
+      cloudCoverage: 0.32, cloudDensity: 0.45, cloudElevation: 0.55, cloudScale: 0.00025,
+    });
+    scene.add(skyObj.sky);
+    scene.environment = skyObj.envMap;
     scene.environmentIntensity = 0.7;
-    envSky.geometry.dispose(); envSky.material.dispose();
-    pmrem.dispose();
 
     const sun = new THREE.DirectionalLight(sunColor, 5.5);
     sun.castShadow = true;
@@ -182,7 +156,7 @@ export default {
     const atmosphere = {
       color: new THREE.Color(0.55, 0.47, 0.5),
       sunColor: new THREE.Color(1.4, 0.75, 0.42),
-      sunDir, density: 0.0011, falloff: 0.011, base: 0, sunPower: 10, skyCube: skyCubeRT.texture,
+      sunDir, density: 0.0011, falloff: 0.011, base: 0, sunPower: 10, skyCube: skyObj.skyCube,
     };
 
     return {
@@ -191,8 +165,23 @@ export default {
       bounds: [BOUNDS[0] + 20, BOUNDS[1] + 20, BOUNDS[2] - 20, BOUNDS[3] - 20],
       heightAt: height,
       view, shots,
+      timeOfDay: { min: -3, max: 50, value: SUN_ELEV },
+      /** Mueve el sol (modo foto). regenerate=false durante el arrastre, true al soltar. */
+      setSunElevation(deg, regenerate = true) {
+        sunDir.copy(sunDirection(deg, SUN_AZ));
+        const env = skyObj.setSun(sunDir, regenerate);
+        if (regenerate) scene.environment = env;
+        const r = sunRelative(SUN_ELEV, deg);
+        sun.color.copy(sunColor).multiply(r.color);
+        sun.intensity = 5.5 * r.intensity;
+        ocean.uniforms.uSunDir.value.copy(sunDir);
+        ocean.uniforms.uSunColor.value.copy(sunColor).multiply(r.color).multiplyScalar(2.2 * r.intensity);
+        grass.userData.uniforms.uSunDirW.value.copy(sunDir);
+        grass.userData.uniforms.uSunCol.value.copy(sunColor).multiply(r.color).multiplyScalar(r.intensity);
+        atmosphere.sunColor.setRGB(1.4, 0.75, 0.42).multiply(r.color);
+      },
       update(dt, t, camera) {
-        su.time.value = t;
+        skyObj.update(t);
         ocean.update(t, camera);
         grass.material.userData && (grass.userData.uniforms.uTime.value = t);
       },
@@ -206,7 +195,7 @@ export default {
         grass.userData.uniforms.uFadeFar.value = 60 + 100 * q.vegetation;
       },
       resize(w, h) { ocean.setSize(w, h); },
-      dispose() { ocean.dispose(); envRT.dispose(); skyCubeRT.dispose(); hTex.dispose(); },
+      dispose() { ocean.dispose(); skyObj.dispose(); hTex.dispose(); },
     };
   },
 };

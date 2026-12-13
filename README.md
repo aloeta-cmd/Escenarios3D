@@ -29,6 +29,11 @@ npm run dev      # servidor local
 npm run build    # compila en dist/
 npm run assets   # vuelve a descargar las texturas de Poly Haven
 ```
+## Galería, recorridos y modo foto
+- **Recorrido por todos los escenarios** (botón de la galería): encadena los planos cinematográficos de cada escenario con fundidos. En el modo cinemático la interfaz se oculta sola a los 3 s y aparecen franjas de cine.
+- **◀ ▶** (o las flechas del teclado) pasan al escenario anterior o siguiente con transición.
+- **Modo foto** (botón *Foto* o tecla **P**): congela el plano, oculta la interfaz y permite ajustar exposición, desenfoque (distancia e intensidad) y la hora del día en la costa y el bosque; descarga PNG a resolución de pantalla o doble. **H** oculta el panel.
+
 ## Instalar como app
 Escenarios 3D es una PWA: en Chrome/Edge aparece el botón **Instalar app** en la galería (o el icono de instalar en la barra de direcciones); en iPhone/iPad, Safari → Compartir → *Añadir a pantalla de inicio*. Los escenarios ya visitados funcionan sin conexión. Cuando hay una versión nueva aparece el aviso «Nueva versión disponible».
 

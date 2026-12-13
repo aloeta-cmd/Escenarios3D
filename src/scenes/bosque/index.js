@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { loadPBR } from '../../core/textures.js';
-import { createSky, sunDirection } from '../../core/sky.js';
+import { createSky, sunDirection, sunRelative } from '../../core/sky.js';
 import { mulberry32, createNoise2D } from '../../core/noise.js';
 import { isMobile } from '../../core/quality.js';
 import { createForestTerrain, buildGroundGeometry, createForestGroundMaterial } from './ground.js';
@@ -91,7 +91,8 @@ export default {
 
     // ── Cielo y sol de amanecer ──────────────────────────────────
     onProgress?.(0.04, 'Cielo');
-    const sunDir = sunDirection(15, 14);
+    const SUN_ELEV = 15, SUN_AZ = 14;
+    const sunDir = sunDirection(SUN_ELEV, SUN_AZ);
     const sunColor = new THREE.Color(1.0, 0.7, 0.45);
     const sky = createSky(renderer, sunDir, {
       turbidity: 5, rayleigh: 1.6, mieCoefficient: 0.004, mieDirectionalG: 0.82, cloudCoverage: 0.22, cloudElevation: 0.6,
@@ -254,6 +255,21 @@ export default {
       bounds: [BOUNDS[0] + 15, BOUNDS[1] + 15, BOUNDS[2] - 15, BOUNDS[3] - 15],
       heightAt: height, walkSpeed: 1,
       view, shots,
+      timeOfDay: { min: 1, max: 60, value: SUN_ELEV },
+      setSunElevation(deg, regenerate = true) {
+        sunDir.copy(sunDirection(deg, SUN_AZ));
+        const env = sky.setSun(sunDir, regenerate);
+        if (regenerate) scene.environment = env;
+        const r = sunRelative(SUN_ELEV, deg);
+        sun.color.copy(sunColor).multiply(r.color);
+        sun.intensity = 4.2 * r.intensity;
+        folUniforms.uSunDirW.value.copy(sunDir);
+        folUniforms.uSunCol.value.copy(sunColor).multiply(r.color).multiplyScalar(1.4 * r.intensity);
+        grass.userData.uniforms.uSunDirW.value.copy(sunDir);
+        grass.userData.uniforms.uSunCol.value.copy(sunColor).multiply(r.color).multiplyScalar(r.intensity);
+        volumetric.sunColor.copy(sunColor).multiply(r.color).multiplyScalar(9.0 * r.intensity);
+        atmosphere.sunColor.setRGB(1.3, 0.85, 0.55).multiply(r.color);
+      },
       update(dt, t, cam) {
         sky.update(t);
         folUniforms.uTime.value = t;

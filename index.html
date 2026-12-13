@@ -25,7 +25,10 @@
     <header>
       <h1>Escenarios 3D</h1>
       <p>Lugares fotorrealistas que se recorren en el navegador.</p>
-      <button id="install" class="install hidden" type="button">Instalar app</button>
+      <div class="gallery-actions">
+        <button id="tour" class="primary" type="button">▶ Recorrido por todos los escenarios</button>
+        <button id="install" class="install hidden" type="button">Instalar app</button>
+      </div>
     </header>
     <div id="cards" class="cards"></div>
     <footer class="gallery-foot">
@@ -35,6 +38,7 @@
 
   <!-- Carga -->
   <section id="loading" class="screen hidden" aria-live="polite">
+    <div class="loader-bg" id="loading-bg"></div>
     <div class="loader">
       <div class="loader-title" id="loading-title">Cargando</div>
       <div class="bar"><span id="loading-bar"></span></div>
@@ -46,9 +50,14 @@
   <div id="hud" class="hidden">
     <div class="top">
       <button id="back" class="chip" title="Volver a la galería (Esc)">← Galería</button>
-      <div class="title"><strong id="scene-name"></strong><span id="scene-place"></span></div>
+      <div class="nav">
+        <button id="prev" class="chip" title="Escenario anterior (←)" aria-label="Escenario anterior">◀</button>
+        <div class="title"><strong id="scene-name"></strong><span id="scene-place"></span></div>
+        <button id="next" class="chip" title="Escenario siguiente (→)" aria-label="Escenario siguiente">▶</button>
+      </div>
       <div class="right">
         <span id="fps" class="chip mono" title="Cuadros por segundo">— FPS</span>
+        <button id="photo-btn" class="chip" title="Modo foto (P)">Foto</button>
         <button id="fullscreen" class="chip" title="Pantalla completa (F)">⛶</button>
       </div>
     </div>
@@ -72,6 +81,33 @@
     </div>
 
   </div>
+
+  <!-- Modo foto -->
+  <aside id="photo" class="photo hidden" aria-label="Modo foto">
+    <div class="photo-head"><strong>Modo foto</strong><button id="photo-close" type="button" aria-label="Salir del modo foto">✕</button></div>
+    <label class="slider">Exposición <output id="ph-exp-v">0 EV</output>
+      <input type="range" id="ph-exp" min="-3" max="3" step="0.1" value="0" /></label>
+    <label class="check"><input type="checkbox" id="ph-dof" /> Desenfoque (profundidad de campo)</label>
+    <label class="slider dof-only">Distancia de enfoque <output id="ph-focus-v">—</output>
+      <input type="range" id="ph-focus" min="0" max="1" step="0.001" value="0.62" /></label>
+    <label class="slider dof-only">Intensidad del desenfoque <output id="ph-bokeh-v">2.5</output>
+      <input type="range" id="ph-bokeh" min="0.5" max="6" step="0.1" value="2.5" /></label>
+    <label class="slider" id="ph-tod-row">Hora del día (altura del sol) <output id="ph-tod-v">—</output>
+      <input type="range" id="ph-tod" min="0" max="60" step="0.1" value="10" /></label>
+    <label class="slider">Resolución
+      <select id="ph-scale"><option value="1">Pantalla</option><option value="2">Doble (2×)</option></select></label>
+    <div class="photo-actions">
+      <button id="ph-shot" class="primary" type="button">Descargar PNG</button>
+      <button id="ph-reset" type="button">Restablecer</button>
+    </div>
+    <button id="ph-hide" class="ph-hide" type="button">Ocultar panel para encuadrar</button>
+    <p class="photo-hint"><b>H</b> oculta el panel · <b>P</b> o <b>Esc</b> sale</p>
+  </aside>
+
+  <button id="photo-show" class="chip photo-show" type="button">Mostrar panel de foto</button>
+
+  <div id="letterbox" aria-hidden="true"><i></i><i></i></div>
+  <div id="veil" aria-hidden="true"></div>
 
   <div id="hint" class="hint"></div>
 
