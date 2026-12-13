@@ -6,7 +6,13 @@
   <meta name="theme-color" content="#0d0f14" />
   <title>Escenarios 3D</title>
   <meta name="description" content="Galería de escenarios 3D realistas en el navegador, hechos con three.js." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='9' fill='%23f6a15b'/%3E%3Crect y='20' width='32' height='12' fill='%2326324f'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Escenarios 3D" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -19,6 +25,7 @@
     <header>
       <h1>Escenarios 3D</h1>
       <p>Lugares fotorrealistas que se recorren en el navegador.</p>
+      <button id="install" class="install hidden" type="button">Instalar app</button>
     </header>
     <div id="cards" class="cards"></div>
     <footer class="gallery-foot">
@@ -64,7 +71,14 @@
       <label class="chip toggle" title="Profundidad de campo"><input type="checkbox" id="dof" /> Desenfoque</label>
     </div>
 
-    <div id="hint" class="hint"></div>
+  </div>
+
+  <div id="hint" class="hint"></div>
+
+  <div id="update" class="update hidden" role="status">
+    <span>Nueva versión disponible</span>
+    <button id="update-btn" type="button">Actualizar</button>
+    <button id="update-close" type="button" aria-label="Cerrar">✕</button>
   </div>
 
   <div id="version" class="version"></div>

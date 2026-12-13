@@ -29,6 +29,11 @@ npm run dev      # servidor local
 npm run build    # compila en dist/
 npm run assets   # vuelve a descargar las texturas de Poly Haven
 ```
+## Instalar como app
+Escenarios 3D es una PWA: en Chrome/Edge aparece el botón **Instalar app** en la galería (o el icono de instalar en la barra de direcciones); en iPhone/iPad, Safari → Compartir → *Añadir a pantalla de inicio*. Los escenarios ya visitados funcionan sin conexión. Cuando hay una versión nueva aparece el aviso «Nueva versión disponible».
+
+Comprobación automática: `node scripts/pwa-check.mjs http://localhost:4173/Escenarios3D/` (manifiesto, instalabilidad según Chrome, caché y carga sin conexión).
+
 Parámetros de URL para pruebas: `?calidad=bajo|medio|alto|ultra`, `?modo=orbit|walk|cinematic`, `?plano=N&t=0.5` (fija un plano cinemático).
 
 Capturas: `node scripts/shot.mjs "http://localhost:4173/Escenarios3D/?modo=cinematic&plano=2&t=0.5#costa" shots/x.png` (con `npm run preview` en marcha).

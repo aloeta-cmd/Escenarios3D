@@ -21,3 +21,8 @@ jobs:
       - run: npm run build
       - name: Comprobar version.json
         run: test -s dist/version.json && cat dist/version.json
+      - name: Comprobar la PWA (manifiesto y service worker)
+        run: |
+          test -s dist/sw.js && test -s dist/manifest.webmanifest
+          node -e "JSON.parse(require('fs').readFileSync('dist/manifest.webmanifest','utf8'))"
+          grep -q 'rel="manifest"' dist/index.html

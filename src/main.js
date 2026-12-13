@@ -1,6 +1,7 @@
 import { Engine } from './core/engine.js';
 import { CameraRig } from './core/controls.js';
 import { SCENARIOS } from './scenes/index.js';
+import { setupPWA } from './pwa/register.js';
 
 const $ = (s) => document.querySelector(s);
 const BASE = import.meta.env.BASE_URL;
@@ -145,5 +146,6 @@ addEventListener('keydown', (e) => {
 });
 
 buildGallery();
+setupPWA({ showHint });
 addEventListener('hashchange', route);
 route();
