@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f14" />
+  <title>Escenarios 3D</title>
+  <meta name="description" content="Galería de escenarios 3D realistas en el navegador, hechos con three.js." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='9' fill='%23f6a15b'/%3E%3Crect y='20' width='32' height='12' fill='%2326324f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="c" aria-label="Escena 3D"></canvas>
+
+  <div id="fade"></div>
+
+  <!-- Galería -->
+  <section id="gallery" class="screen">
+    <header>
+      <h1>Escenarios 3D</h1>
+      <p>Lugares fotorrealistas que se recorren en el navegador.</p>
+    </header>
+    <div id="cards" class="cards"></div>
+    <footer class="gallery-foot">
+      Hecho con three.js · Texturas CC0 de Poly Haven · <a href="https://github.com/aloeta-cmd/Escenarios3D" target="_blank" rel="noopener">Código</a>
+    </footer>
+  </section>
+
+  <!-- Carga -->
+  <section id="loading" class="screen hidden" aria-live="polite">
+    <div class="loader">
+      <div class="loader-title" id="loading-title">Cargando</div>
+      <div class="bar"><span id="loading-bar"></span></div>
+      <div class="loader-step" id="loading-step">Preparando…</div>
+    </div>
+  </section>
+
+  <!-- Interfaz del visor -->
+  <div id="hud" class="hidden">
+    <div class="top">
+      <button id="back" class="chip" title="Volver a la galería (Esc)">← Galería</button>
+      <div class="title"><strong id="scene-name"></strong><span id="scene-place"></span></div>
+      <div class="right">
+        <span id="fps" class="chip mono" title="Cuadros por segundo">— FPS</span>
+        <button id="fullscreen" class="chip" title="Pantalla completa (F)">⛶</button>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="seg" role="tablist" aria-label="Modo de cámara">
+        <button data-mode="orbit" title="Órbita (1)">Órbita</button>
+        <button data-mode="walk" title="Recorrido en primera persona (2)">Recorrido</button>
+        <button data-mode="cinematic" title="Recorrido cinematográfico (3)">Cinemático</button>
+      </div>
+      <label class="chip select">Calidad
+        <select id="quality">
+          <option value="auto">Auto</option>
+          <option value="bajo">Baja</option>
+          <option value="medio">Media</option>
+          <option value="alto">Alta</option>
+          <option value="ultra">Ultra</option>
+        </select>
+      </label>
+      <label class="chip toggle" title="Profundidad de campo"><input type="checkbox" id="dof" /> Desenfoque</label>
+    </div>
+
+    <div id="hint" class="hint"></div>
+  </div>
+
+  <div id="version" class="version"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

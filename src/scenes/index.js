@@ -1,0 +1,24 @@
+// Catálogo de escenarios. Los que no tienen `load` se muestran como "próximamente".
+export const SCENARIOS = [
+  {
+    id: 'costa', nombre: 'Acantilados al atardecer', lugar: 'Costa atlántica',
+    descripcion: 'Cala entre acantilados, farallones y el sol hundiéndose en el mar.',
+    load: () => import('./costa/index.js'),
+    tint: 'linear-gradient(160deg,#f6a15b 0%,#b5546a 45%,#26324f 100%)',
+  },
+  {
+    id: 'bosque', nombre: 'Bosque al amanecer', lugar: 'Bosque templado',
+    descripcion: 'Niebla volumétrica entre troncos, rayos de luz y sotobosque.',
+    tint: 'linear-gradient(160deg,#e8e3c3 0%,#7d9a6a 50%,#1f3326 100%)',
+  },
+  {
+    id: 'interior', nombre: 'Casa de hormigón', lugar: 'Interior arquitectónico',
+    descripcion: 'Luz natural rasante, hormigón, madera y un patio interior.',
+    tint: 'linear-gradient(160deg,#f2ede4 0%,#b9ab95 50%,#4a4239 100%)',
+  },
+  {
+    id: 'ciudad', nombre: 'Ciudad mojada de noche', lugar: 'Calle urbana',
+    descripcion: 'Asfalto con charcos, neones reflejados y lluvia fina.',
+    tint: 'linear-gradient(160deg,#ff3d81 0%,#3b2a7a 50%,#0b0d1a 100%)',
+  },
+];
