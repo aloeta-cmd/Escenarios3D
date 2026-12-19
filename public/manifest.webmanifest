@@ -74,6 +74,13 @@
       "type": "image/webp",
       "form_factor": "wide",
       "label": "Planeta desértico"
+    },
+    {
+      "src": "screenshots/arrecife.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Arrecife de coral"
     }
   ]
 }

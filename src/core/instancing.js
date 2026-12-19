@@ -27,6 +27,7 @@ export function instanceGltf(gltfScene, items, { cast = true, receive = true, ch
       q.setFromEuler(e.set(it.tilt?.[0] ?? 0, it.rot ?? 0, it.tilt?.[1] ?? 0));
       m.compose(it.pos, q, sc.setScalar(it.scale ?? 1));
       im.setMatrixAt(i, m);
+      if (it.color) im.setColorAt(i, it.color);
     });
     im.castShadow = cast; im.receiveShadow = receive;
     im.computeBoundingSphere();

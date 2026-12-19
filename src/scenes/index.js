@@ -30,4 +30,10 @@ export const SCENARIOS = [
     load: () => import('./desierto/index.js'),
     tint: 'linear-gradient(160deg,#f7d9a8 0%,#d9774a 50%,#6b2f1f 100%)',
   },
+  {
+    id: 'arrecife', nombre: 'Arrecife de coral', lugar: 'Bajo el mar',
+    descripcion: 'Cáusticas sobre la arena, haces de luz, corales, cardúmenes y un cantil que cae al azul.',
+    load: () => import('./arrecife/index.js'),
+    tint: 'linear-gradient(160deg,#9fe7f0 0%,#1b8aa6 45%,#06223a 100%)',
+  },
 ];

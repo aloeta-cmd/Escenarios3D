@@ -33,6 +33,9 @@ const TEXTURES = [
   ['mud_cracked_dry_03', '1k', 1024],
   ['rock_face', '1k', 1024],
   ['worn_rock_natural_01', '1k', 1024],
+  // arrecife
+  ['sand_01', '1k', 1024],
+  ['coral_ground_02', '1k', 1024],
 ];
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 
@@ -43,6 +46,7 @@ const MODELS = [
   'utility_box_01', 'water_manhole_cover', 'exterior_aircon_unit',
   'sofa_02', 'modern_arm_chair_01', 'coffee_table_round_01', 'potted_plant_02', 'potted_plant_04',
   'steel_frame_shelves_01', 'modern_ceiling_lamp_01', 'wooden_table_02', 'Ottoman_01',
+  'lambis_shell',
 ];
 
 const exists = async (p) => fs.access(p).then(() => true, () => false);
