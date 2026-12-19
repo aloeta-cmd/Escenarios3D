@@ -13,7 +13,7 @@ const log = (k, t) => { if (seen.has(t)) return; seen.add(t); console.log('[' + 
 page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) log(m.type(), m.text().slice(0, 400)); });
 page.on('pageerror', (e) => log('pageerror', (e.stack || e.message).slice(0, 900)));
 await page.goto(url, { waitUntil: 'load' });
-if (process.env.SIN_HUD) await page.addStyleTag({ content: '#hud,.version{display:none!important}' });
+if (process.env.SIN_HUD) await page.addStyleTag({ content: '#hud,.version,#letterbox{display:none!important}' });
 await new Promise((r) => setTimeout(r, +wait));
 const info = await page.evaluate(() => {
   const r = window.__engine?.renderer.info.render;

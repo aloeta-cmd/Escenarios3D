@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar] — tanda 1 (v0.7.0)
+### Añadido
+- Escenario: **Planeta desértico**. Dunas colosales (40–130 m) con barlovento suave y caras de avalancha, rizaduras de viento y destellos de la arena; un cielo de otro mundo con dos soles y dos lunas con fase; agujas de arenisca, un arco natural y mesas en el horizonte; ruinas gigantes de diseño propio medio enterradas en una salina; tormenta de arena en el horizonte y arena que vuela de las crestas. Ciclo día/noche, modo foto y cinco planos cinematográficos.
+- Plano lejano de la cámara configurable por escenario (`cameraFar`).
+- Pruebas: perfil y pendientes de las dunas; miniatura, captura del manifiesto y créditos de cada escenario.
+### Cambiado
+- El instanciado por bloques de modelos glTF pasa a `src/core/instancing.js` (compartido).
+
 ## [0.6.0] — 2026-12-13
 ### Cambiado
 - **Carga diferida.**

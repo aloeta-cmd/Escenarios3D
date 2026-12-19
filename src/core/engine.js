@@ -213,6 +213,9 @@ export class Engine {
     this.scenario = scenario;
     this.renderPass.mainScene = scenario.scene;
     this.renderPass.scene = scenario.scene;
+    // plano lejano por escenario (paisajes de varios kilómetros)
+    this.camera.far = scenario.cameraFar ?? 6000;
+    this.camera.updateProjectionMatrix();
     this.aoPass.scene = scenario.scene;
     Object.assign(this.aoPass.configuration, { aoRadius: 2.5, distanceFalloff: 1.0, intensity: 2.2 }, scenario.ao ?? {});
     this.dofPass.mainScene = scenario.scene;

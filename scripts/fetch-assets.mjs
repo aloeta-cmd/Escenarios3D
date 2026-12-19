@@ -28,6 +28,11 @@ const TEXTURES = [
   ['wood_floor', '2k', 2048],
   ['concrete_wall_007', '1k', 1024],
   ['oak_veneer_01', '1k', 1024],
+  // desierto
+  ['red_sand', '2k', 2048],
+  ['mud_cracked_dry_03', '1k', 1024],
+  ['rock_face', '1k', 1024],
+  ['worn_rock_natural_01', '1k', 1024],
 ];
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 

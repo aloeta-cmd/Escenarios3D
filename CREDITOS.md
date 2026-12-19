@@ -52,12 +52,21 @@ Se descargan en glTF y sus texturas se convierten a WebP.
 | Modern Ceiling Lamp 01 | Lámparas colgantes | https://polyhaven.com/a/modern_ceiling_lamp_01 |
 | Potted Plant 02 y 04 | Plantas | https://polyhaven.com/a/potted_plant_02 · https://polyhaven.com/a/potted_plant_04 |
 
+### Planeta desértico (texturas de Poly Haven, CC0)
+| Recurso | Uso | Enlace |
+|---|---|---|
+| Red Sand | Arena de las dunas | https://polyhaven.com/a/red_sand |
+| Mud Cracked Dry 03 | Salina agrietada | https://polyhaven.com/a/mud_cracked_dry_03 |
+| Rock Face | Agujas, arco y mesas de roca | https://polyhaven.com/a/rock_face |
+| Worn Rock Natural 01 | Piedra de las ruinas | https://polyhaven.com/a/worn_rock_natural_01 |
+
 ## Generado por código
 - Terreno costero, farallones, hierba, geometría de las rocas y mapa de normales del agua: procedurales.
 - Abetos: geometría generada por código (tronco, verticilos de ramas y tarjetas de ramitas) con las texturas de Fir Tree 01.
 - Relieve del bosque, sendero y claro: procedurales.
 - Ciudad: edificios, ventanas con interiores simulados, charcos, ondas de lluvia, letreros de neón (texto dibujado en canvas), lluvia y cielo nocturno: procedurales.
 - Casa de hormigón: arquitectura, alfombra y sonda de luz interior: generadas por código; el abeto del patio reutiliza el generador del bosque.
+- Planeta desértico: dunas (perfil de barlovento y cara de avalancha), rizaduras, destellos de la arena, agujas, arco, ruinas (diseño propio), tormenta de arena, arena que vuela de las crestas y cielo con dos soles y dos lunas: procedurales.
 - Estrellas y tinte del cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).
 

@@ -24,4 +24,10 @@ export const SCENARIOS = [
     load: () => import('./ciudad/index.js'),
     tint: 'linear-gradient(160deg,#ff3d81 0%,#3b2a7a 50%,#0b0d1a 100%)',
   },
+  {
+    id: 'desierto', nombre: 'Planeta desértico', lugar: 'Otro mundo',
+    descripcion: 'Dunas colosales bajo dos soles y dos lunas, ruinas gigantes medio enterradas y una tormenta de arena en el horizonte.',
+    load: () => import('./desierto/index.js'),
+    tint: 'linear-gradient(160deg,#f7d9a8 0%,#d9774a 50%,#6b2f1f 100%)',
+  },
 ];

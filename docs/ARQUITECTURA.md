@@ -80,6 +80,7 @@ Los presets (`PRESETS`) controlan la resolución, las sombras, el AO, la reflexi
          shots: [{ from, to, look, lookFrom?, duration, fov }],  // planos cinemáticos
          bounds: [x0, z0, x1, z1], heightAt: (x, z) => 0, walkSpeed: 1,  // modo a pie
          waterLevel: null,
+         cameraFar: 6000,              // opcional: plano lejano de la cámara (m)
          timeOfDay: { min, max, value, az, side: 'am' | 'pm', maxElev },  // opcional: modo foto y ciclo
          setSunElevation(deg, regenerate, az) {},  // obligatorio si hay timeOfDay
          autoEV: 0,                    // compensación de exposición que pide la escena (noche)
