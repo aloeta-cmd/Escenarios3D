@@ -60,4 +60,10 @@ export const SCENARIOS = [
     load: () => import('./luna/index.js'),
     tint: 'linear-gradient(160deg,#9db7ff 0%,#4a4a4f 45%,#050506 100%)',
   },
+  {
+    id: 'neon', nombre: 'Megaciudad de neón', lugar: 'Ciudad del futuro',
+    descripcion: 'Una pasarela mojada a 150 m de altura sobre un cañón de torres, tráfico aéreo, lluvia y nubes teñidas de neón.',
+    load: () => import('./neon/index.js'),
+    tint: 'linear-gradient(160deg,#ff2fa0 0%,#3b1d6e 45%,#050a1a 100%)',
+  },
 ];

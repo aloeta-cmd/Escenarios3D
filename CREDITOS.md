@@ -13,8 +13,8 @@ Todas las texturas son de [Poly Haven](https://polyhaven.com), dominio público 
 | Rocky Trail | Sendero del bosque | https://polyhaven.com/a/rocky_trail |
 | Mossy Rock | Musgo en pendientes | https://polyhaven.com/a/mossy_rock |
 | Fir Tree 01 (solo texturas) | Atlas de ramitas y corteza de los abetos | https://polyhaven.com/a/fir_tree_01 |
-| Asphalt 02 | Calzada mojada (ciudad) | https://polyhaven.com/a/asphalt_02 |
-| Concrete Floor Worn 001 | Aceras | https://polyhaven.com/a/concrete_floor_worn_001 |
+| Asphalt 02 | Calzada mojada (ciudad y megaciudad) | https://polyhaven.com/a/asphalt_02 |
+| Concrete Floor Worn 001 | Aceras y pasarela de la megaciudad | https://polyhaven.com/a/concrete_floor_worn_001 |
 | Red Brick 03 | Fachadas de ladrillo | https://polyhaven.com/a/red_brick_03 |
 | Painted Plaster Wall | Fachadas revocadas | https://polyhaven.com/a/painted_plaster_wall |
 | Concrete Wall 008 | Fachadas de hormigón y molduras | https://polyhaven.com/a/concrete_wall_008 |
@@ -103,6 +103,7 @@ Reutiliza Dark Rock 02 para el basalto.
 - Cumbre: montañas, lago helado (grietas, burbujas y reflejo), aurora boreal, cielo nocturno con Vía Láctea, refugio y nieve en los abetos: procedurales.
 - Gruta de cristales: bóveda, suelo, lago, cristales (vigas, amatista y cristal azul), luz interna de los cristales y polvo en el haz: procedurales.
 - Volcán: relieve, coladas (trazado por la pendiente, cauces y diques), costra y grietas incandescentes, lago de lava, columna eruptiva, fumarolas y chispas: procedurales.
+- Megaciudad de neón: torres, retícula de ventanas, paneles luminosos con glifos inventados (sin texto legible), tráfico aéreo, nubes bajas y cielo: procedurales.
 - Luna: cráteres (distribución de potencias, frescos y erosionados), gran cráter con terrazas, macizos, curvatura, planeta azul (continentes y nubes inventados) y disco solar: procedurales.
 - Estrellas y tinte del cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).

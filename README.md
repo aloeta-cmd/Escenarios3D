@@ -16,6 +16,7 @@ Galería de escenarios 3D realistas que se recorren en el navegador, hechos con 
 | Gruta de cristales | 🚧 v0.8.0 |
 | Volcán al anochecer | 🚧 v0.8.0 |
 | Superficie lunar | 🚧 v0.8.0 |
+| Megaciudad de neón | 🚧 v0.8.0 |
 
 ## Qué incluye
 - Materiales PBR con mezcla triplanar, iluminación por imagen a partir del cielo, sombras suaves que siguen a la cámara.
