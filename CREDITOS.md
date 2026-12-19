@@ -75,6 +75,9 @@ Se descargan en glTF y sus texturas se convierten a WebP.
 
 Reutiliza Fir Tree 01 (abetos nevados) y Wood Floor (tablones del refugio).
 
+### Gruta de cristales
+Reutiliza Dark Rock 02 y Rock Face (Poly Haven, CC0) para la roca de la gruta.
+
 ## Generado por código
 - Terreno costero, farallones, hierba, geometría de las rocas y mapa de normales del agua: procedurales.
 - Abetos: geometría generada por código (tronco, verticilos de ramas y tarjetas de ramitas) con las texturas de Fir Tree 01.
@@ -84,6 +87,7 @@ Reutiliza Fir Tree 01 (abetos nevados) y Wood Floor (tablones del refugio).
 - Planeta desértico: dunas (perfil de barlovento y cara de avalancha), rizaduras, destellos de la arena, agujas, arco, ruinas (diseño propio), tormenta de arena, arena que vuela de las crestas y cielo con dos soles y dos lunas: procedurales.
 - Arrecife: relieve, corales (ramificados, de mesa, cerebro, abanicos y blandos), peces y cardúmenes, cáusticas, superficie con ventana de Snell, haces de luz, fanerógamas y nieve marina: procedurales.
 - Cumbre: montañas, lago helado (grietas, burbujas y reflejo), aurora boreal, cielo nocturno con Vía Láctea, refugio y nieve en los abetos: procedurales.
+- Gruta de cristales: bóveda, suelo, lago, cristales (vigas, amatista y cristal azul), luz interna de los cristales y polvo en el haz: procedurales.
 - Estrellas y tinte del cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).
 

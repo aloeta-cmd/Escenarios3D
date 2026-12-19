@@ -42,4 +42,10 @@ export const SCENARIOS = [
     load: () => import('./cumbre/index.js'),
     tint: 'linear-gradient(160deg,#5cf2a8 0%,#1d4a6b 45%,#050a18 100%)',
   },
+  {
+    id: 'cueva', nombre: 'Gruta de cristales', lugar: 'Bajo tierra',
+    descripcion: 'Vigas de cristal gigantes, amatistas y un lago quieto bajo un único haz de sol.',
+    load: () => import('./cueva/index.js'),
+    tint: 'linear-gradient(160deg,#fff1cf 0%,#9a6fd6 40%,#120c18 100%)',
+  },
 ];
