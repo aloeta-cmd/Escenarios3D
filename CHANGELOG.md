@@ -6,8 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ### Añadido
 - Escenario: **Planeta desértico**. Dunas colosales (40–130 m) con barlovento suave y caras de avalancha, rizaduras de viento y destellos de la arena; un cielo de otro mundo con dos soles y dos lunas con fase; agujas de arenisca, un arco natural y mesas en el horizonte; ruinas gigantes de diseño propio medio enterradas en una salina; tormenta de arena en el horizonte y arena que vuela de las crestas. Ciclo día/noche, modo foto y cinco planos cinematográficos.
 - Escenario: **Arrecife de coral**. Fondo a 5–15 m con macizos de coral, una cresta arrecifal y un cantil que cae al azul. Cáusticas animadas (Voronoi con dispersión de color) sobre la arena, la roca, los corales y los peces. Haces de luz volumétricos que atraviesan el patrón de las olas y superficie vista desde abajo con ventana de Snell y reflexión total interna. Corales procedurales (ramificados, de mesa, cerebro, abanicos y blandos que se mecen), cardúmenes, pradera de fanerógamas, caracolas y nieve marina.
+- Escenario: **Cumbre bajo la aurora**. Noche en alta montaña: mirador en una arista nevada sobre un valle glaciar, cordillera al norte y aurora boreal animada (cortinas con rayos que se deslizan, pliegues que ondulan, verde con bordes magenta y techo violeta). Lago helado con grietas y burbujas que refleja la aurora, abetos nevados, un refugio con luz cálida, nieve con sastrugi y destellos de hielo, cielo con Vía Láctea.
 - Plano lejano de la cámara configurable por escenario (`cameraFar`).
-- Pruebas: perfil y pendientes de las dunas; profundidades del arrecife; miniatura, captura del manifiesto y créditos de cada escenario.
+- Pruebas: perfil y pendientes de las dunas; profundidades del arrecife; relieve de la cumbre; miniatura, captura del manifiesto y créditos de cada escenario.
 ### Cambiado
 - El instanciado por bloques de modelos glTF pasa a `src/core/instancing.js` (compartido).
 

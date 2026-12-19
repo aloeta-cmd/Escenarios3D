@@ -36,6 +36,9 @@ const TEXTURES = [
   // arrecife
   ['sand_01', '1k', 1024],
   ['coral_ground_02', '1k', 1024],
+  // cumbre nevada
+  ['snow_02', '2k', 2048],
+  ['dark_rock_02', '1k', 1024],
 ];
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 

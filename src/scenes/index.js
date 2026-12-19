@@ -36,4 +36,10 @@ export const SCENARIOS = [
     load: () => import('./arrecife/index.js'),
     tint: 'linear-gradient(160deg,#9fe7f0 0%,#1b8aa6 45%,#06223a 100%)',
   },
+  {
+    id: 'cumbre', nombre: 'Cumbre bajo la aurora', lugar: 'Alta montaña',
+    descripcion: 'Arista nevada, un lago helado que refleja la aurora boreal y un refugio con luz cálida.',
+    load: () => import('./cumbre/index.js'),
+    tint: 'linear-gradient(160deg,#5cf2a8 0%,#1d4a6b 45%,#050a18 100%)',
+  },
 ];

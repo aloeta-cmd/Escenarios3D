@@ -67,6 +67,14 @@ Se descargan en glTF y sus texturas se convierten a WebP.
 | Coral Ground 02 | Roca del arrecife | https://polyhaven.com/a/coral_ground_02 |
 | Lambis Shell (modelo) | Caracolas en la arena | https://polyhaven.com/a/lambis_shell |
 
+### Cumbre bajo la aurora (Poly Haven, CC0)
+| Recurso | Uso | Enlace |
+|---|---|---|
+| Snow 02 | Nieve | https://polyhaven.com/a/snow_02 |
+| Dark Rock 02 | Roca de las paredes y cumbres | https://polyhaven.com/a/dark_rock_02 |
+
+Reutiliza Fir Tree 01 (abetos nevados) y Wood Floor (tablones del refugio).
+
 ## Generado por código
 - Terreno costero, farallones, hierba, geometría de las rocas y mapa de normales del agua: procedurales.
 - Abetos: geometría generada por código (tronco, verticilos de ramas y tarjetas de ramitas) con las texturas de Fir Tree 01.
@@ -75,6 +83,7 @@ Se descargan en glTF y sus texturas se convierten a WebP.
 - Casa de hormigón: arquitectura, alfombra y sonda de luz interior: generadas por código; el abeto del patio reutiliza el generador del bosque.
 - Planeta desértico: dunas (perfil de barlovento y cara de avalancha), rizaduras, destellos de la arena, agujas, arco, ruinas (diseño propio), tormenta de arena, arena que vuela de las crestas y cielo con dos soles y dos lunas: procedurales.
 - Arrecife: relieve, corales (ramificados, de mesa, cerebro, abanicos y blandos), peces y cardúmenes, cáusticas, superficie con ventana de Snell, haces de luz, fanerógamas y nieve marina: procedurales.
+- Cumbre: montañas, lago helado (grietas, burbujas y reflejo), aurora boreal, cielo nocturno con Vía Láctea, refugio y nieve en los abetos: procedurales.
 - Estrellas y tinte del cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).
 
