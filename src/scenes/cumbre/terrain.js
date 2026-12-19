@@ -45,22 +45,63 @@ export function createMountains(seed = 8) {
   return { height, LAKE, PEAKS, RIDGE, lakeDist };
 }
 
-/** Malla de terreno (hole: los vértices dentro se hunden, para el anillo lejano). */
-export function buildTerrain(height, bounds, seg, hole = null) {
+/**
+ * Malla de terreno (hole: los vértices dentro se hunden, para el anillo lejano). skirt (m): faldón
+ * vertical en el borde, para que no se vea una rendija donde la malla de detalle se junta con la
+ * más gruesa (que no puede seguir los cráteres pequeños).
+ */
+export function buildTerrain(height, bounds, seg, hole = null, skirt = 0) {
   const [minX, minZ, maxX, maxZ] = bounds;
   const g = new THREE.PlaneGeometry(maxX - minX, maxZ - minZ, seg, seg);
   g.rotateX(-Math.PI / 2);
   g.translate((minX + maxX) / 2, 0, (minZ + maxZ) / 2);
   const p = g.attributes.position;
+  // solo se hunden los vértices a más de 1,5 celdas dentro del agujero: así ningún triángulo que
+  // cruce el borde asoma fuera de la malla más detallada (se veía como una zanja)
+  const m = 1.5 * Math.max((maxX - minX) / seg, (maxZ - minZ) / seg);
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i);
     let y = height(x, z);
-    if (hole && x > hole[0] && x < hole[2] && z > hole[1] && z < hole[3]) y -= 60;
+    if (hole && x > hole[0] && x < hole[2] && z > hole[1] && z < hole[3]) {
+      // en la franja de solape queda medio metro por debajo de la malla de detalle (no asoma)
+      y -= (x > hole[0] + m && x < hole[2] - m && z > hole[1] + m && z < hole[3] - m) ? 60 : 0.15;
+    }
     p.setY(i, y);
   }
   g.computeVertexNormals();
+  if (skirt > 0) addSkirt(g, seg, skirt);
   g.computeBoundingSphere();
   return g;
+}
+
+/** Añade un faldón (copia del borde bajada `depth` m) a una PlaneGeometry de seg×seg ya deformada. */
+function addSkirt(g, seg, depth) {
+  const p = g.attributes.position, nrm = g.attributes.normal, w = seg + 1;
+  const border = [];
+  for (let i = 0; i < seg; i++) border.push(i);                       // fila superior →
+  for (let j = 0; j < seg; j++) border.push(j * w + seg);             // columna derecha ↓
+  for (let i = seg; i > 0; i--) border.push(seg * w + i);             // fila inferior ←
+  for (let j = seg; j > 0; j--) border.push(j * w);                   // columna izquierda ↑
+  const n0 = p.count, nb = border.length;
+  const pos = new Float32Array((n0 + nb) * 3), nor = new Float32Array((n0 + nb) * 3);
+  pos.set(p.array); nor.set(nrm.array);
+  border.forEach((v, k) => {
+    pos.set([p.getX(v), p.getY(v) - depth, p.getZ(v)], (n0 + k) * 3);
+    nor.set([nrm.getX(v), nrm.getY(v), nrm.getZ(v)], (n0 + k) * 3);
+  });
+  const idx = Array.from(g.index.array);
+  for (let k = 0; k < nb; k++) {
+    const a = border[k], b = border[(k + 1) % nb], a2 = n0 + k, b2 = n0 + ((k + 1) % nb);
+    idx.push(a, a2, b, b, a2, b2, a, b, a2, b, b2, a2); // dos caras: se ve desde ambos lados
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  if (g.attributes.uv) {
+    const uv = new Float32Array((n0 + nb) * 2); uv.set(g.attributes.uv.array);
+    border.forEach((v, k) => uv.set([g.attributes.uv.getX(v), g.attributes.uv.getY(v)], (n0 + k) * 2));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  }
+  g.setIndex(idx);
 }
 
 /**

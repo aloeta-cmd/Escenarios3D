@@ -5,11 +5,14 @@
 import { readdirSync, existsSync, rmSync, statSync } from 'node:fs';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { dedup, prune, weld, quantize, meshopt, reorder } from '@gltf-transform/functions';
-import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+import { dedup, prune, weld, quantize, meshopt, reorder, simplify } from '@gltf-transform/functions';
+import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 
 await MeshoptEncoder.ready;
 await MeshoptDecoder.ready;
+await MeshoptSimplifier.ready;
+// modelos que se instancian por miles: se simplifican (fracción de triángulos que se conserva)
+const SIMPLIFY = { moon_rock_01: 0.12, moon_rock_03: 0.3, moon_rock_05: 0.2 };
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
   'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder,
 });
@@ -23,7 +26,8 @@ for (const name of readdirSync(DIR).sort()) {
   const files = readdirSync(DIR + name).map((f) => `${DIR}${name}/${f}`);
   const before = files.reduce((a, f) => a + statSync(f).size, 0);
   const doc = await io.read(src);
-  await doc.transform(dedup(), prune(), weld(), reorder({ encoder: MeshoptEncoder }), quantize(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
+  const simp = SIMPLIFY[name] ? [simplify({ simplifier: MeshoptSimplifier, ratio: SIMPLIFY[name], error: 0.02 })] : [];
+  await doc.transform(dedup(), prune(), weld(), ...simp, reorder({ encoder: MeshoptEncoder }), quantize(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
   await io.write(out, doc);
   const after = statSync(out).size;
   console.log(`✓ ${name}: ${kb(before)} → ${kb(after)}`);

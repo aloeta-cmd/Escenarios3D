@@ -41,6 +41,9 @@ const TEXTURES = [
   ['dark_rock_02', '1k', 1024],
   // volcán
   ['gravel_floor_02', '1k', 1024],
+  // luna
+  ['moon_01', '2k', 2048],
+  ['moon_dusted_02', '1k', 1024],
 ];
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 
@@ -52,6 +55,7 @@ const MODELS = [
   'sofa_02', 'modern_arm_chair_01', 'coffee_table_round_01', 'potted_plant_02', 'potted_plant_04',
   'steel_frame_shelves_01', 'modern_ceiling_lamp_01', 'wooden_table_02', 'Ottoman_01',
   'lambis_shell',
+  'moon_rock_01', 'moon_rock_03', 'moon_rock_05',
 ];
 
 const exists = async (p) => fs.access(p).then(() => true, () => false);

@@ -85,6 +85,13 @@ Reutiliza Dark Rock 02 y Rock Face (Poly Haven, CC0) para la roca de la gruta.
 
 Reutiliza Dark Rock 02 para el basalto.
 
+### Superficie lunar (Poly Haven, CC0)
+| Recurso | Uso | Enlace |
+|---|---|---|
+| Moon 01 | Regolito | https://polyhaven.com/a/moon_01 |
+| Moon Dusted 02 | Regolito polvoriento | https://polyhaven.com/a/moon_dusted_02 |
+| Moon Rock 01, 03 y 05 (modelos, simplificados) | Rocas y bloques | https://polyhaven.com/a/moon_rock_01 · https://polyhaven.com/a/moon_rock_03 · https://polyhaven.com/a/moon_rock_05 |
+
 ## Generado por código
 - Terreno costero, farallones, hierba, geometría de las rocas y mapa de normales del agua: procedurales.
 - Abetos: geometría generada por código (tronco, verticilos de ramas y tarjetas de ramitas) con las texturas de Fir Tree 01.
@@ -96,6 +103,7 @@ Reutiliza Dark Rock 02 para el basalto.
 - Cumbre: montañas, lago helado (grietas, burbujas y reflejo), aurora boreal, cielo nocturno con Vía Láctea, refugio y nieve en los abetos: procedurales.
 - Gruta de cristales: bóveda, suelo, lago, cristales (vigas, amatista y cristal azul), luz interna de los cristales y polvo en el haz: procedurales.
 - Volcán: relieve, coladas (trazado por la pendiente, cauces y diques), costra y grietas incandescentes, lago de lava, columna eruptiva, fumarolas y chispas: procedurales.
+- Luna: cráteres (distribución de potencias, frescos y erosionados), gran cráter con terrazas, macizos, curvatura, planeta azul (continentes y nubes inventados) y disco solar: procedurales.
 - Estrellas y tinte del cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).
 

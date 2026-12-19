@@ -12,15 +12,15 @@ const NOISE_GLSL = /* glsl */`
  * Cielo nocturno: degradado azul muy oscuro, resplandor atmosférico verde en el horizonte,
  * Vía Láctea (banda de polvo y estrellas) y estrellas de distintos brillos y colores.
  */
-export function createNightSky({ glowDir }) {
-  const uniforms = { uGlowDir: { value: glowDir.clone().normalize() }, uGlow: { value: 1 }, uTime: { value: 0 } };
+export function createNightSky({ glowDir, air = 1, twinkle = 1, bright = 1 }) {
+  const uniforms = { uGlowDir: { value: glowDir.clone().normalize() }, uGlow: { value: 1 }, uTime: { value: 0 }, uAir: { value: air }, uTwinkle: { value: twinkle }, uBright: { value: bright } };
   const mat = new THREE.ShaderMaterial({
     uniforms, side: THREE.BackSide, depthWrite: false, depthTest: false,
     vertexShader: /* glsl */`
       varying vec3 vDir;
       void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }`,
     fragmentShader: NOISE_GLSL + /* glsl */`
-      uniform vec3 uGlowDir; uniform float uGlow, uTime; varying vec3 vDir;
+      uniform vec3 uGlowDir; uniform float uGlow, uTime, uAir, uTwinkle, uBright; varying vec3 vDir;
       vec3 stars(vec3 d, float scale, float thr) {
         vec3 p = d * scale;
         vec3 i = floor(p), f = fract(p) - 0.5;
@@ -29,7 +29,7 @@ export function createNightSky({ glowDir }) {
         vec3 o = vec3(ah(i.yz + 3.1), ah(i.zx + 5.7), ah(i.xy + 9.2)) - 0.5;
         float r = length(f - o * 0.6);
         float b = pow((h - thr) / (1.0 - thr), 3.0);
-        float tw = 0.8 + 0.2 * sin(uTime * (2.0 + h * 5.0) + h * 40.0);
+        float tw = 1.0 - uTwinkle * (0.2 - 0.2 * sin(uTime * (2.0 + h * 5.0) + h * 40.0));
         vec3 c = mix(vec3(1.0, 0.75, 0.55), vec3(0.7, 0.8, 1.0), ah(i.xz));
         return c * b * tw * smoothstep(0.09, 0.0, r) * 6.0;
       }
@@ -37,10 +37,11 @@ export function createNightSky({ glowDir }) {
         vec3 d = normalize(vDir);
         float mu = d.y;
         vec3 col = mix(vec3(0.004, 0.006, 0.018), vec3(0.0006, 0.001, 0.005), pow(max(mu, 0.0), 0.5));
+        col *= mix(0.08, 1.0, uAir); // sin atmósfera el cielo es negro
         // resplandor de la aurora y del aire cerca del horizonte
         float g = max(dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(uGlowDir.x, 0.0, uGlowDir.z))), 0.0);
         col += vec3(0.006, 0.03, 0.02) * pow(g, 3.0) * exp(-max(mu, 0.0) * 6.0) * uGlow;
-        col += vec3(0.008, 0.012, 0.01) * exp(-abs(mu) * 12.0);
+        col += vec3(0.008, 0.012, 0.01) * exp(-abs(mu) * 12.0) * uAir;
         // Vía Láctea: banda inclinada con polvo oscuro
         vec3 gp = normalize(vec3(0.35, 0.6, -0.72));
         float band = exp(-pow(dot(d, gp) / 0.16, 2.0));
@@ -51,7 +52,7 @@ export function createNightSky({ glowDir }) {
           col += stars(d, 220.0, 0.9) + stars(d, 520.0, 0.93) * 0.6 + stars(d, 900.0, 0.86) * band * 0.7;
         }
         if (mu < 0.0) col *= 0.4;
-        gl_FragColor = vec4(col, 1.0);
+        gl_FragColor = vec4(col * uBright, 1.0);
       }`,
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), mat);

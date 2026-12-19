@@ -54,4 +54,10 @@ export const SCENARIOS = [
     load: () => import('./volcan/index.js'),
     tint: 'linear-gradient(160deg,#ff9a4d 0%,#a3263a 45%,#120708 100%)',
   },
+  {
+    id: 'luna', nombre: 'Superficie lunar', lugar: 'La Luna',
+    descripcion: 'Cráteres bajo un sol rasante, cielo negro y un planeta azul suspendido sobre el horizonte.',
+    load: () => import('./luna/index.js'),
+    tint: 'linear-gradient(160deg,#9db7ff 0%,#4a4a4f 45%,#050506 100%)',
+  },
 ];

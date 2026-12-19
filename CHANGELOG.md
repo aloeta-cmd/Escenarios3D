@@ -6,7 +6,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ### Añadido
 - Escenario: **Gruta de cristales**. Cámara subterránea de diseño propio atravesada por vigas de cristal lechoso de hasta 50 m, racimos de amatista y cristal azul, un lago quieto con reflejo y gotas, y un único haz de sol que entra por un óculo del techo: se ve en el polvo (luz volumétrica) y enciende por dentro los cristales que atraviesa. Cristales con transmisión y fibras internas; luz rebotada desde la mancha del suelo.
 - Escenario: **Volcán al anochecer**. Estratovolcán de diseño propio recortado contra el crepúsculo, con lago de lava en el cráter y una columna eruptiva iluminada desde abajo. Las coladas siguen la pendiente del relieve y tallan su cauce con diques; la principal cruza el campo de basalto junto al mirador con costra en placas que avanza y grietas incandescentes que tiñen las rocas vecinas. Chispas, fumarolas y luces de la colada que parpadean.
-- Pruebas: geometría de la gruta, cristales que cruzan el haz y recorridos de cámara libres; relieve del volcán y trazado de las coladas.
+- Escenario: **Superficie lunar**. Tierras altas saturadas de cráteres de todos los tamaños, el borde de un gran cráter de 1,4 km como mirador, macizos y la curvatura que acerca el horizonte. Sol rasante sin atmósfera (sombras negras y nítidas, cielo negro, efecto oposición en el regolito) y un planeta azul con continentes y nubes inventados, terminador y halo atmosférico. Rocas CC0 simplificadas.
+- Pruebas: geometría de la gruta, cristales que cruzan el haz y recorridos de cámara libres; relieve del volcán y trazado de las coladas; cráteres lunares.
+### Cambiado
+- Las mallas de terreno por niveles ya no dejan rendijas en sus uniones (faldón y solape).
 
 ## [Sin publicar] — tanda 1 (v0.7.0)
 ### Añadido

@@ -58,7 +58,7 @@ export default {
     const CLOSE = [VIEW.x - 700, VIEW.z - 900, VIEW.x + 700, VIEW.z + 500];
     const MID = [-5200, -8600, 5200, 2400];
     const FAR = [-20000, -24000, 20000, 16000];
-    const close = new THREE.Mesh(buildTerrain(height, CLOSE, mobile ? 260 : 520), mat);
+    const close = new THREE.Mesh(buildTerrain(height, CLOSE, mobile ? 260 : 520, null, 3), mat);
     await tick();
     const mid = new THREE.Mesh(buildTerrain(height, MID, mobile ? 380 : 760, [CLOSE[0] + 10, CLOSE[1] + 10, CLOSE[2] - 10, CLOSE[3] - 10]), mat);
     await tick();

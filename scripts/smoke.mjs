@@ -40,7 +40,7 @@ if (!engineFiles.some((f) => f.startsWith('engine-'))) fails.push('sin chunk pro
 const engineKB = engineFiles.reduce((a, f) => a + gz(f), 0);
 console.log(`Motor (three.js + postprocesado + controles): ${engineKB.toFixed(0)} KB gzip (presupuesto ${BUDGET.engineGzipKB})`);
 if (engineKB > BUDGET.engineGzipKB) fails.push(`motor ${engineKB.toFixed(0)} KB > ${BUDGET.engineGzipKB} KB`);
-const sceneIds = ['costa', 'bosque', 'interior', 'ciudad', 'desierto', 'arrecife', 'cumbre', 'cueva', 'volcan'];
+const sceneIds = ['costa', 'bosque', 'interior', 'ciudad', 'desierto', 'arrecife', 'cumbre', 'cueva', 'volcan', 'luna'];
 for (const id of sceneIds) {
   const f = js.find((x) => x.startsWith(id + '-'));
   if (!f) { fails.push(`sin chunk propio para «${id}» (¿se perdió la carga diferida?)`); continue; }
