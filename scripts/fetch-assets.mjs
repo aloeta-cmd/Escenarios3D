@@ -39,6 +39,8 @@ const TEXTURES = [
   // cumbre nevada
   ['snow_02', '2k', 2048],
   ['dark_rock_02', '1k', 1024],
+  // volcán
+  ['gravel_floor_02', '1k', 1024],
 ];
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 

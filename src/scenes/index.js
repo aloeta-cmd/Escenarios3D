@@ -48,4 +48,10 @@ export const SCENARIOS = [
     load: () => import('./cueva/index.js'),
     tint: 'linear-gradient(160deg,#fff1cf 0%,#9a6fd6 40%,#120c18 100%)',
   },
+  {
+    id: 'volcan', nombre: 'Volcán al anochecer', lugar: 'Campo de lava',
+    descripcion: 'Un volcán activo recortado contra el ocaso y una colada de lava que pasa junto al mirador.',
+    load: () => import('./volcan/index.js'),
+    tint: 'linear-gradient(160deg,#ff9a4d 0%,#a3263a 45%,#120708 100%)',
+  },
 ];

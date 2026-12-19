@@ -2,7 +2,7 @@
   "id": "/Escenarios3D/",
   "name": "Escenarios 3D",
   "short_name": "Escenarios 3D",
-  "description": "Galería de escenarios 3D fotorrealistas que se recorren en el navegador: costa, bosque, ciudad, casa de hormigón, arrecife, alta montaña, una gruta de cristales y otros mundos.",
+  "description": "Galería de escenarios 3D fotorrealistas que se recorren en el navegador: costa, bosque, ciudad, casa de hormigón, arrecife, alta montaña, una gruta de cristales, un volcán y otros mundos.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "/Escenarios3D/",
@@ -95,6 +95,13 @@
       "type": "image/webp",
       "form_factor": "wide",
       "label": "Gruta de cristales"
+    },
+    {
+      "src": "screenshots/volcan.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Volcán al anochecer"
     }
   ]
 }

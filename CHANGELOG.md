@@ -5,7 +5,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ## [Sin publicar] — tanda 2 (v0.8.0)
 ### Añadido
 - Escenario: **Gruta de cristales**. Cámara subterránea de diseño propio atravesada por vigas de cristal lechoso de hasta 50 m, racimos de amatista y cristal azul, un lago quieto con reflejo y gotas, y un único haz de sol que entra por un óculo del techo: se ve en el polvo (luz volumétrica) y enciende por dentro los cristales que atraviesa. Cristales con transmisión y fibras internas; luz rebotada desde la mancha del suelo.
-- Pruebas: geometría de la gruta, cristales que cruzan el haz y recorridos de cámara libres.
+- Escenario: **Volcán al anochecer**. Estratovolcán de diseño propio recortado contra el crepúsculo, con lago de lava en el cráter y una columna eruptiva iluminada desde abajo. Las coladas siguen la pendiente del relieve y tallan su cauce con diques; la principal cruza el campo de basalto junto al mirador con costra en placas que avanza y grietas incandescentes que tiñen las rocas vecinas. Chispas, fumarolas y luces de la colada que parpadean.
+- Pruebas: geometría de la gruta, cristales que cruzan el haz y recorridos de cámara libres; relieve del volcán y trazado de las coladas.
 
 ## [Sin publicar] — tanda 1 (v0.7.0)
 ### Añadido

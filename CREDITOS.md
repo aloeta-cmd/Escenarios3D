@@ -78,6 +78,13 @@ Reutiliza Fir Tree 01 (abetos nevados) y Wood Floor (tablones del refugio).
 ### Gruta de cristales
 Reutiliza Dark Rock 02 y Rock Face (Poly Haven, CC0) para la roca de la gruta.
 
+### Volcán al anochecer (Poly Haven, CC0)
+| Recurso | Uso | Enlace |
+|---|---|---|
+| Gravel Floor 02 | Escoria y ceniza del cono | https://polyhaven.com/a/gravel_floor_02 |
+
+Reutiliza Dark Rock 02 para el basalto.
+
 ## Generado por código
 - Terreno costero, farallones, hierba, geometría de las rocas y mapa de normales del agua: procedurales.
 - Abetos: geometría generada por código (tronco, verticilos de ramas y tarjetas de ramitas) con las texturas de Fir Tree 01.
@@ -88,6 +95,7 @@ Reutiliza Dark Rock 02 y Rock Face (Poly Haven, CC0) para la roca de la gruta.
 - Arrecife: relieve, corales (ramificados, de mesa, cerebro, abanicos y blandos), peces y cardúmenes, cáusticas, superficie con ventana de Snell, haces de luz, fanerógamas y nieve marina: procedurales.
 - Cumbre: montañas, lago helado (grietas, burbujas y reflejo), aurora boreal, cielo nocturno con Vía Láctea, refugio y nieve en los abetos: procedurales.
 - Gruta de cristales: bóveda, suelo, lago, cristales (vigas, amatista y cristal azul), luz interna de los cristales y polvo en el haz: procedurales.
+- Volcán: relieve, coladas (trazado por la pendiente, cauces y diques), costra y grietas incandescentes, lago de lava, columna eruptiva, fumarolas y chispas: procedurales.
 - Estrellas y tinte del cielo nocturno: procedurales.
 - Cielo: modelo de Preetham (`three/addons/objects/Sky.js`).
 
