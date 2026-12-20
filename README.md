@@ -10,9 +10,9 @@ Galería de escenarios 3D realistas que se recorren en el navegador, hechos con 
 | Bosque al amanecer con niebla | ✅ v0.2.0 |
 | Casa de hormigón con luz natural | ✅ v0.5.0 |
 | Ciudad mojada de noche | ✅ v0.3.0 |
-| Planeta desértico (dos soles, dunas colosales y ruinas) | 🚧 v0.7.0 |
-| Arrecife de coral con cáusticas | 🚧 v0.7.0 |
-| Cumbre nevada con aurora boreal | 🚧 v0.7.0 |
+| Planeta desértico (dos soles, dunas colosales y ruinas) | ✅ v0.7.0 |
+| Arrecife de coral con cáusticas | ✅ v0.7.0 |
+| Cumbre nevada con aurora boreal | ✅ v0.7.0 |
 
 ## Qué incluye
 - Materiales PBR con mezcla triplanar, iluminación por imagen a partir del cielo, sombras suaves que siguen a la cámara.
