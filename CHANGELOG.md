@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar] — tanda 2 (v0.8.0)
+## [0.8.0] — 2026-12-20
 ### Añadido
 - Escenario: **Gruta de cristales**. Cámara subterránea de diseño propio atravesada por vigas de cristal lechoso de hasta 50 m, racimos de amatista y cristal azul, un lago quieto con reflejo y gotas, y un único haz de sol que entra por un óculo del techo: se ve en el polvo (luz volumétrica) y enciende por dentro los cristales que atraviesa. Cristales con transmisión y fibras internas; luz rebotada desde la mancha del suelo.
 - Escenario: **Volcán al anochecer**. Estratovolcán de diseño propio recortado contra el crepúsculo, con lago de lava en el cráter y una columna eruptiva iluminada desde abajo. Las coladas siguen la pendiente del relieve y tallan su cauce con diques; la principal cruza el campo de basalto junto al mirador con costra en placas que avanza y grietas incandescentes que tiñen las rocas vecinas. Chispas, fumarolas y luces de la colada que parpadean.
@@ -12,7 +12,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ### Cambiado
 - Las mallas de terreno por niveles ya no dejan rendijas en sus uniones (faldón y solape).
 
-## [Sin publicar] — tanda 1 (v0.7.0)
+## [0.7.0] — 2026-12-20
 ### Añadido
 - Escenario: **Planeta desértico**. Dunas colosales (40–130 m) con barlovento suave y caras de avalancha, rizaduras de viento y destellos de la arena; un cielo de otro mundo con dos soles y dos lunas con fase; agujas de arenisca, un arco natural y mesas en el horizonte; ruinas gigantes de diseño propio medio enterradas en una salina; tormenta de arena en el horizonte y arena que vuela de las crestas. Ciclo día/noche, modo foto y cinco planos cinematográficos.
 - Escenario: **Arrecife de coral**. Fondo a 5–15 m con macizos de coral, una cresta arrecifal y un cantil que cae al azul. Cáusticas animadas (Voronoi con dispersión de color) sobre la arena, la roca, los corales y los peces. Haces de luz volumétricos que atraviesan el patrón de las olas y superficie vista desde abajo con ventana de Snell y reflexión total interna. Corales procedurales (ramificados, de mesa, cerebro, abanicos y blandos que se mecen), cardúmenes, pradera de fanerógamas, caracolas y nieve marina.
