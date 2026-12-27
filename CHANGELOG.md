@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según [SemVer](https://semver.org/lang/es/).
 
-## [0.8.1] — sin publicar
+## [0.8.1] — 2026-12-26
 ### Corregido
 - Modelos con triángulos estirados: helechos, rocas y tronco del bosque, y coche, faroles, cortinas y demás mobiliario de la ciudad. Al colocarlos se desbordaban sus coordenadas comprimidas.
 
