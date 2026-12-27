@@ -2,6 +2,22 @@
 import * as THREE from 'three';
 
 /**
+ * Copia de la geometría con la matriz aplicada. Los modelos vienen comprimidos en enteros normalizados, donde solo
+ * caben valores de −1 a 1: se pasan antes a decimales, o lo que salga de ese rango se desborda y estira los triángulos.
+ */
+export function geometriaEnSitio(geometry, matrix) {
+  const g = geometry.clone();
+  for (const k of ['position', 'normal', 'tangent']) {
+    const a = g.attributes[k];
+    if (!a || a.array instanceof Float32Array) continue;
+    const n = a.itemSize, f = new Float32Array(a.count * n);
+    for (let i = 0; i < a.count; i++) for (let j = 0; j < n; j++) f[i * n + j] = a.getComponent(i, j);
+    g.setAttribute(k, new THREE.BufferAttribute(f, n));
+  }
+  return g.applyMatrix4(matrix);
+}
+
+/**
  * Instancia las mallas de un glTF según una lista de transformaciones, en bloques espaciales
  * (cada bloque es un InstancedMesh con su propia esfera envolvente → recorte por frustum y distancia).
  */
@@ -18,7 +34,7 @@ export function instanceGltf(gltfScene, items, { cast = true, receive = true, ch
     if (!buckets.has(k)) buckets.set(k, { mi, list: [] });
     buckets.get(k).list.push(it);
   }
-  const geos = meshes.map((src) => src.geometry.clone().applyMatrix4(src.matrixWorld));
+  const geos = meshes.map((src) => geometriaEnSitio(src.geometry, src.matrixWorld));
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3();
   for (const { mi, list } of buckets.values()) {
     const src = meshes[mi % meshes.length];

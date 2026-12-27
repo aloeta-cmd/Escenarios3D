@@ -2,6 +2,10 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según [SemVer](https://semver.org/lang/es/).
 
+## [0.8.1] — sin publicar
+### Corregido
+- Modelos con triángulos estirados: helechos, rocas y tronco del bosque, y coche, faroles, cortinas y demás mobiliario de la ciudad. Al colocarlos se desbordaban sus coordenadas comprimidas.
+
 ## [0.8.0] — 2026-12-20
 ### Añadido
 - Escenario: **Gruta de cristales**. Cámara subterránea de diseño propio atravesada por vigas de cristal lechoso de hasta 50 m, racimos de amatista y cristal azul, un lago quieto con reflejo y gotas, y un único haz de sol que entra por un óculo del techo: se ve en el polvo (luz volumétrica) y enciende por dentro los cristales que atraviesa. Cristales con transmisión y fibras internas; luz rebotada desde la mancha del suelo.

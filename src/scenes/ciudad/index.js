@@ -5,6 +5,7 @@ import { mulberry32 } from '../../core/noise.js';
 import { isMobile } from '../../core/quality.js';
 import { PlanarReflection } from '../../core/reflector.js';
 import { STREET, GF, FH, createLots, buildBuildings, createFacadeMaterial } from './buildings.js';
+import { geometriaEnSitio } from '../../core/instancing.js';
 import { buildStreet, streetHeight } from './street.js';
 import { createNeonAtlas, createNeonMesh, createHalos, H_WORDS, V_WORDS, NEON_COLORS } from './neon.js';
 import { createRain } from './rain.js';
@@ -17,7 +18,7 @@ function modelParts(root, { pick = null, center = true } = {}) {
   const meshes = [];
   root.traverse((o) => { if (o.isMesh) meshes.push(o); });
   const sel = pick != null ? [meshes[pick]] : meshes;
-  const parts = sel.map((m) => ({ geo: m.geometry.clone().applyMatrix4(m.matrixWorld), mat: m.material, name: m.material.name }));
+  const parts = sel.map((m) => ({ geo: geometriaEnSitio(m.geometry, m.matrixWorld), mat: m.material, name: m.material.name }));
   if (center) {
     const box = new THREE.Box3();
     for (const p of parts) { p.geo.computeBoundingBox(); box.union(p.geo.boundingBox); }
